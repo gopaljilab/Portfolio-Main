@@ -7,14 +7,12 @@ import smartIndiaPng from "@assets/Gopal_Gupta_certificate_1772355032528.png";
 import postmanJpg from "@assets/Print_Certificate_-_Canvas_Badges_page-0001_1772355032529.jpg";
 import eliteCodersJpg from "@assets/8fcc4eb8-0637-413a-984d-012525c12ed0_page-0001_1772355072284.jpg";
 import wocPng from "@assets/WoCS2025_contributor_Gopal_Gupta_1772355110359.png";
-import scalerMasterclassPng from "@assets/39448c24132ac30a91ffd4903ec94822978de0a93f99fb8c33dba8b489f869_1772355110359.png";
-import mastersUnionJpg from "@assets/756547b9-9531-4b0c-993a-46a7ae70da65_1772355110365.jpg";
 import coreJavaJpeg from "@assets/1727200587497_1772355110365.jpeg";
 import scalerFundamentalsPng from "@assets/f88dd432e07f775cb46efddb76cefae72dbbb1fd126a7f2f6c4727b5f6c0cc_1772355110366.png";
 import nativeSoftTechJpg from "@assets/Gopal_Gupta_1772355110367.jpg";
 import trivediJpg from "@assets/PHOTO-2024-02-02-20-22-07_1772355409539.jpg";
 import mecatredzJpg from "@assets/PHOTO-2024-02-02-20-22-06_1772355409542.jpg";
-import letsUpgradePng from "@assets/LUEYTCAUG124371_1772355409542.png";
+import microsoftFabricPng from "@assets/Microsoft_Fabric_Data_Engineer_Associate_E6C1726D5130FD51.png";
 
 interface Cert {
   title: string;
@@ -27,6 +25,14 @@ interface Cert {
 
 const certifications: Cert[] = [
   // ── Featured (shown by default) ──────────────────────────────────────────
+  {
+    title: "Microsoft Certified: Fabric Data Engineer Associate",
+    issuer: "Microsoft",
+    year: "2026",
+    credentialId: "E6C1726D5130FD51",
+    image: microsoftFabricPng,
+    featured: true,
+  },
   {
     title: "Postman API Fundamentals Student Expert",
     issuer: "Postman",
@@ -83,30 +89,6 @@ const certifications: Cert[] = [
     credentialId: "ERD/D/21/07312",
     image: coreJavaJpeg,
     featured: true,
-  },
-  {
-    title: "Building YouTube Clone API Bootcamp",
-    issuer: "LetsUpgrade",
-    year: "2024",
-    credentialId: "LUEYTCAUG124371",
-    image: letsUpgradePng,
-    featured: false,
-  },
-  {
-    title: "Designing Seamless Notification Services",
-    issuer: "Scaler Masterclass",
-    year: "2025",
-    credentialId: "SCALER-MASTERCLASS-NS",
-    image: scalerMasterclassPng,
-    featured: false,
-  },
-  {
-    title: "Figma & Prototyping Workshop",
-    issuer: "Masters Union (DTU Groove 2025)",
-    year: "2025",
-    credentialId: "MU-FIGMA-DTU",
-    image: mastersUnionJpg,
-    featured: false,
   },
   {
     title: "Web Technologies Workshop",

@@ -15,17 +15,16 @@ import smartIndiaPng from "@assets/Gopal_Gupta_certificate_1772355032528.png";
 import postmanJpg from "@assets/Print_Certificate_-_Canvas_Badges_page-0001_1772355032529.jpg";
 import eliteCodersJpg from "@assets/8fcc4eb8-0637-413a-984d-012525c12ed0_page-0001_1772355072284.jpg";
 import wocPng from "@assets/WoCS2025_contributor_Gopal_Gupta_1772355110359.png";
-import scalerMasterclassPng from "@assets/39448c24132ac30a91ffd4903ec94822978de0a93f99fb8c33dba8b489f869_1772355110359.png";
-import mastersUnionJpg from "@assets/756547b9-9531-4b0c-993a-46a7ae70da65_1772355110365.jpg";
 import coreJavaJpeg from "@assets/1727200587497_1772355110365.jpeg";
 import scalerFundamentalsPng from "@assets/f88dd432e07f775cb46efddb76cefae72dbbb1fd126a7f2f6c4727b5f6c0cc_1772355110366.png";
 import nativeSoftTechJpg from "@assets/Gopal_Gupta_1772355110367.jpg";
 import trivediJpg from "@assets/PHOTO-2024-02-02-20-22-07_1772355409539.jpg";
 import mecatredzJpg from "@assets/PHOTO-2024-02-02-20-22-06_1772355409542.jpg";
-import letsUpgradePng from "@assets/LUEYTCAUG124371_1772355409542.png";
+import microsoftFabricPng from "@assets/Microsoft_Fabric_Data_Engineer_Associate_E6C1726D5130FD51.png";
 
 export type CertificateCategory =
   | "All"
+  | "Cloud & Data"
   | "Backend & Java"
   | "APIs & Tools"
   | "Hackathons & Programs";
@@ -47,6 +46,20 @@ export interface CertificateItem {
 }
 
 export const certificatesList: CertificateItem[] = [
+  {
+    id: "microsoft-fabric-data-engineer",
+    src: microsoftFabricPng,
+    alt: "Microsoft Certified: Fabric Data Engineer Associate",
+    title: "Microsoft Certified: Fabric Data Engineer Associate",
+    subtitle: "Cert. No. BD89A9-09C173 · Valid Nov 29, 2026 – Nov 30, 2027",
+    issuer: "Microsoft",
+    year: "2026",
+    category: "Cloud & Data",
+    verified: true,
+    credentialId: "E6C1726D5130FD51",
+    skills: ["Microsoft Fabric", "Data Engineering", "Lakehouse", "Data Pipelines"],
+    themeColor: "#0078D4",
+  },
   {
     id: "woc-social-2025",
     src: wocPng,
@@ -118,34 +131,6 @@ export const certificatesList: CertificateItem[] = [
     themeColor: "#95573D",
   },
   {
-    id: "scaler-notification-services",
-    src: scalerMasterclassPng,
-    alt: "Designing Seamless Notification Services",
-    title: "Designing Seamless Notification Services",
-    subtitle: "Distributed Notification Architectures",
-    issuer: "Scaler Masterclass",
-    year: "2025",
-    category: "APIs & Tools",
-    verified: true,
-    credentialId: "SCALER-NS-2025",
-    skills: ["System Design", "Notification Pipelines", "Pub/Sub", "Rate Limiting"],
-    themeColor: "#7A3F2A",
-  },
-  {
-    id: "masters-union-figma",
-    src: mastersUnionJpg,
-    alt: "Figma & Prototyping Workshop",
-    title: "Figma & Prototyping Workshop",
-    subtitle: "UI/UX & Interactive Design Systems",
-    issuer: "Masters Union (DTU Groove 2025)",
-    year: "2025",
-    category: "APIs & Tools",
-    verified: true,
-    credentialId: "MU-DTU-FIG-2025",
-    skills: ["Figma", "UI/UX Prototyping", "Design Systems", "Micro-interactions"],
-    themeColor: "#623E63",
-  },
-  {
     id: "scaler-fundamentals",
     src: scalerFundamentalsPng,
     alt: "Java Course - Mastering Fundamentals",
@@ -172,20 +157,6 @@ export const certificatesList: CertificateItem[] = [
     credentialId: "ENSINO-JAVA-2024",
     skills: ["Core Java", "JDBC", "OOP", "Software Patterns"],
     themeColor: "#4B5A38",
-  },
-  {
-    id: "youtube-clone-api",
-    src: letsUpgradePng,
-    alt: "Building YouTube Clone API Bootcamp",
-    title: "Building YouTube Clone API Bootcamp",
-    subtitle: "Media Streaming & REST Architecture",
-    issuer: "LetsUpgrade",
-    year: "2024",
-    category: "Backend & Java",
-    verified: true,
-    credentialId: "LU-YT-API-2024",
-    skills: ["RESTful APIs", "Express.js", "Media Streaming", "Authentication"],
-    themeColor: "#C4302B",
   },
   {
     id: "web-tech-workshop",
@@ -219,6 +190,7 @@ export const certificatesList: CertificateItem[] = [
 
 const CATEGORIES: CertificateCategory[] = [
   "All",
+  "Cloud & Data",
   "Backend & Java",
   "APIs & Tools",
   "Hackathons & Programs",

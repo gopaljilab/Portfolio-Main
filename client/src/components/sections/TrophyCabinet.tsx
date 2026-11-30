@@ -1,5 +1,6 @@
 import { LEETCODE, LEETCODE_SOLVED } from "@/data/leetCodeActivity";
 import eliteCodersCredential from "@assets/8fcc4eb8-0637-413a-984d-012525c12ed0_page-0001_1772355072284.jpg";
+import microsoftFabricCredential from "@assets/Microsoft_Fabric_Data_Engineer_Associate_E6C1726D5130FD51.png";
 import postmanCredential from "@assets/Print_Certificate_-_Canvas_Badges_page-0001_1772355032529.jpg";
 import winterOfCodeCredential from "@assets/WoCS2025_contributor_Gopal_Gupta_1772355110359.png";
 import { useState } from "react";
@@ -37,6 +38,20 @@ const TROPHIES: TrophyItem[] = [
     evidenceLabel: "Project Repository",
     accentColor: "#E2A03F",
     iconType: "star",
+  },
+  {
+    id: "microsoft-fabric-data-engineer",
+    category: "Recognition",
+    year: "2026",
+    headline: "MICROSOFT CERTIFIED ASSOCIATE",
+    title: "Fabric Data Engineer Associate",
+    organization: "Microsoft",
+    description: "Earned the Microsoft Certified: Fabric Data Engineer Associate credential (Cert. No. BD89A9-09C173, Credential ID E6C1726D5130FD51), valid November 29, 2026 through November 30, 2027.",
+    metricBadge: "MICROSOFT CERTIFIED",
+    evidenceLink: microsoftFabricCredential,
+    evidenceLabel: "View Credential",
+    accentColor: "#0078D4",
+    iconType: "award",
   },
   {
     id: "sih-national-finalist",

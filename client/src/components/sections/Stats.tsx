@@ -24,9 +24,9 @@ const stats = [
     icon: Code2,
   },
   {
-    value: "12",
+    value: "10",
     label: "Certifications",
-    sub: "Postman, Scaler, SIH 2025",
+    sub: "Microsoft Fabric, Postman, SIH 2025",
     icon: BookOpen,
   },
 ];

@@ -137,3 +137,34 @@ test("navigation floats on scroll and follows the active section", async ({ page
   await expect(header).toHaveAttribute("data-scrolled", "false");
   await expect(header.locator('nav [aria-current="location"]')).toHaveText("Home");
 });
+
+test("theme survives reload and follows changes in another tab", async ({ page, context }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#rewind");
+  await page.getByRole("button", { name: /Switch to Nordic Night/ }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#1D211F");
+
+  const other = await context.newPage();
+  await other.emulateMedia({ reducedMotion: "reduce" });
+  await other.goto("/#projects");
+  await other.getByRole("button", { name: /Switch to Nordic Paper/ }).click();
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+  await expect(page.getByRole("button", { name: /Switch to Nordic Night/ })).toBeVisible();
+  await other.close();
+});
+
+test("theme switching still works when storage is disabled", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() { throw new DOMException("Storage blocked", "SecurityError"); },
+    });
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#home");
+  await page.getByRole("button", { name: /Switch to Nordic Night/ }).click();
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+  await page.getByRole("button", { name: /Switch to Nordic Paper/ }).click();
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+});

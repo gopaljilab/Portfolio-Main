@@ -1,37 +1,39 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    const stored = localStorage.getItem("theme");
-    if (stored === "dark") return true;
-    if (stored === "light") return false;
-    return false; // Default: Light Nordic Paper
-  });
+  // The boot script has already applied the saved preference before first paint.
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
+
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", dark ? "#1D211F" : "#F7F2E9");
+  }, [dark]);
 
   useEffect(() => {
-    const root = document.documentElement;
-    const themeColor = document.querySelector<HTMLMetaElement>(
-      'meta[name="theme-color"]',
-    );
-    if (dark) {
-      root.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-      themeColor?.setAttribute("content", "#1D211F");
-    } else {
-      root.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-      themeColor?.setAttribute("content", "#F7F2E9");
+    const syncTheme = (event: StorageEvent) => {
+      if (event.key === "theme" || event.key === null) setDark(event.newValue === "dark");
+    };
+    window.addEventListener("storage", syncTheme);
+    return () => window.removeEventListener("storage", syncTheme);
+  }, []);
+
+  function toggleTheme() {
+    setDark(!dark);
+    try {
+      localStorage.setItem("theme", dark ? "light" : "dark");
+    } catch {
+      // Storage may be blocked. The current page still supports both themes.
     }
-  }, [dark]);
+  }
 
   return (
     <Button
       variant="ghost"
       size="icon"
-      onClick={() => setDark((d) => !d)}
+      onClick={toggleTheme}
       data-cursor="Lights"
       aria-label={dark ? "Switch to Nordic Paper light mode" : "Switch to Nordic Night dark mode"}
       className="rounded-full border-foreground/25 text-foreground hover:text-primary hover:bg-primary/10 min-w-[44px] min-h-[44px] transition-colors"

@@ -271,7 +271,7 @@ export function OpenSourceContributions() {
                       <GitPullRequest className="w-3.5 h-3.5 text-primary" />
                       <span>Merged Pull Requests ({selectedRepo.prs.length})</span>
                     </h4>
-                    <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
+                    <span className="text-[11px] font-mono text-emerald-800 dark:text-emerald-300 font-semibold flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3" />
                       Merged into Main
                     </span>

@@ -368,7 +368,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
         type="button"
         onClick={handleFinish}
         data-cursor="Skip"
-        className="absolute bottom-16 right-4 z-30 rounded-full border border-[#D5D0C5] bg-[#F5F2EB] px-4 py-2 font-mono text-xs text-[#292C28] focus-visible:outline focus-visible:outline-2"
+        className="absolute bottom-16 right-4 z-30 rounded-full border border-border bg-card px-4 py-2 font-mono text-xs text-foreground focus-visible:outline focus-visible:outline-2"
       >
         Skip intro
       </button>
@@ -405,9 +405,9 @@ export function Preloader({ onComplete }: PreloaderProps) {
               event.preventDefault();
               revealPortfolio();
             }}
-            className="inline-flex items-center gap-2.5 rounded-full border border-[#d5d0c5] bg-[#f5f2eb] px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-widest text-[#292c28] shadow-lg transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-6 sm:py-3"
+            className="inline-flex items-center gap-2.5 rounded-full border border-border bg-card px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-widest text-foreground shadow-lg transition-colors hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-6 sm:py-3"
           >
-            <span className="size-1.5 rounded-full bg-[#b44b32]" aria-hidden="true" />
+            <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
             Tap to enter
             <span aria-hidden="true">→</span>
           </button>
@@ -417,11 +417,11 @@ export function Preloader({ onComplete }: PreloaderProps) {
       {stage === 1 && (
         <div
           ref={welcomeSceneRef}
-          className="absolute inset-0 z-20 w-full h-full bg-[#FFFFFF] flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6"
+          className="absolute inset-0 z-20 w-full h-full bg-background flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6"
         >
           {/* Atmospheric Rich Cobalt Blue Lighting and Soft Radial Gradient */}
-          <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden bg-white">
-            <div className="cxi-sky opacity-95">
+          <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden bg-background">
+            <div className="cxi-sky opacity-95 dark:opacity-35">
               <i />
               <i />
               <i />
@@ -442,7 +442,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
             {/* Hand Illustrations */}
             <div
               ref={handsContainerRef}
-              className="relative w-full flex items-center justify-center"
+              className="relative w-full flex items-center justify-center dark:[&_.cxi-wash]:opacity-20"
             >
               <CreationOfAdamIllustration />
             </div>

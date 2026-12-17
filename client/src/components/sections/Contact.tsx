@@ -93,12 +93,12 @@ export function Contact() {
             type="button"
             onClick={copyEmail}
             data-cursor="Copy"
-            className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-3 rounded-full bg-white/85 dark:bg-[#25221E]/85 hover:bg-white text-[#0A1A5E] dark:text-[#E2E8F0] border border-white/60 dark:border-border font-mono text-xs uppercase tracking-wider font-semibold transition-all shadow-sm cursor-pointer hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-3 rounded-full bg-white/85 dark:bg-[#25221E]/85 hover:bg-white dark:hover:bg-[#363d4d] text-[#0A1A5E] dark:text-[#E2E8F0] border border-white/60 dark:border-border font-mono text-xs uppercase tracking-wider font-semibold transition-all shadow-sm cursor-pointer hover:-translate-y-0.5"
           >
             {copied ? (
               <>
-                <CheckCheck className="w-3.5 h-3.5 text-emerald-600" />
-                <span className="text-emerald-600 font-bold">COPIED</span>
+                <CheckCheck className="w-3.5 h-3.5 text-emerald-800 dark:text-emerald-300" />
+                <span className="text-emerald-800 dark:text-emerald-300 font-bold">COPIED</span>
               </>
             ) : (
               <span>COPY</span>
@@ -110,7 +110,7 @@ export function Contact() {
             href="https://www.linkedin.com/in/guptagopal001/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-3 rounded-full bg-white/85 dark:bg-[#25221E]/85 hover:bg-white text-[#0A1A5E] dark:text-[#E2E8F0] border border-white/60 dark:border-border font-mono text-xs uppercase tracking-wider font-semibold transition-all shadow-sm hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-3 rounded-full bg-white/85 dark:bg-[#25221E]/85 hover:bg-white dark:hover:bg-[#363d4d] text-[#0A1A5E] dark:text-[#E2E8F0] border border-white/60 dark:border-border font-mono text-xs uppercase tracking-wider font-semibold transition-all shadow-sm hover:-translate-y-0.5"
           >
             <span>LinkedIn ↗</span>
           </a>
@@ -120,7 +120,7 @@ export function Contact() {
             href="https://github.com/gopaljilab"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-3 rounded-full bg-white/85 dark:bg-[#25221E]/85 hover:bg-white text-[#0A1A5E] dark:text-[#E2E8F0] border border-white/60 dark:border-border font-mono text-xs uppercase tracking-wider font-semibold transition-all shadow-sm hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-3 rounded-full bg-white/85 dark:bg-[#25221E]/85 hover:bg-white dark:hover:bg-[#363d4d] text-[#0A1A5E] dark:text-[#E2E8F0] border border-white/60 dark:border-border font-mono text-xs uppercase tracking-wider font-semibold transition-all shadow-sm hover:-translate-y-0.5"
           >
             <Github className="w-3.5 h-3.5" />
             <span>GitHub</span>

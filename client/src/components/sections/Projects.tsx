@@ -207,7 +207,7 @@ export function Projects() {
                           data-cursor={project.primaryCtaText}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-11 md:min-h-0 items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-full bg-[#111111] text-[#FFFFFF] hover:bg-black font-mono text-xs uppercase tracking-wider font-semibold shadow-md motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.98] transition-all cursor-pointer"
+                          className="inline-flex min-h-11 md:min-h-0 items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-full bg-foreground text-background hover:bg-primary hover:text-primary-foreground font-mono text-xs uppercase tracking-wider font-semibold shadow-md motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.98] transition-all cursor-pointer"
                           style={{
                             boxShadow: `0 4px 18px ${project.shadowColor}`,
                           }}

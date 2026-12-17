@@ -325,7 +325,7 @@ export function OutInTheWorld() {
                       onClick={() => setSelectedPhoto(item)}
                       aria-label={`Inspect photo: ${item.caption}`}
                       data-cursor="Open"
-                      className="absolute bottom-2 right-2 p-2 rounded-full bg-black/70 text-white"
+                      className="absolute bottom-2 right-2 p-3.5 rounded-full bg-black/70 text-white"
                     >
                       <ZoomIn className="w-4 h-4" />
                     </button>

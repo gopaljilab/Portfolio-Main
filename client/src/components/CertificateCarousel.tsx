@@ -279,14 +279,14 @@ export default function CertificateCarousel() {
               type="button"
               aria-pressed={isActive}
               onClick={() => handleSelectCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+              className={`min-h-11 sm:min-h-0 px-3.5 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer ${
                 isActive
                   ? "bg-primary text-primary-foreground font-semibold shadow-sm ring-2 ring-primary/20 scale-[1.02]"
                   : "bg-secondary/70 text-muted-foreground hover:text-foreground hover:bg-secondary border border-border/60"
               }`}
             >
               {cat}
-              <span className={`ml-1.5 text-[10px] ${isActive ? "text-primary-foreground/90 font-bold" : "opacity-60"}`}>
+              <span className={`ml-1.5 text-[10px] ${isActive ? "text-primary-foreground font-bold" : "text-foreground"}`}>
                 ({count})
               </span>
             </button>
@@ -325,7 +325,7 @@ export default function CertificateCarousel() {
             <span className="font-semibold uppercase tracking-wider text-foreground">
               CERTIFICATE ARCHIVE
             </span>
-            <span className="hidden sm:inline-block text-[11px] text-muted-foreground/60">
+            <span className="hidden sm:inline-block text-[11px] text-muted-foreground">
               · {totalCerts} Total Documents
             </span>
           </div>
@@ -342,7 +342,7 @@ export default function CertificateCarousel() {
 
         {/* 3D Browser Deck Stage (Awwwards Kamal style coverflow) */}
         <div
-          className="relative w-full h-[380px] sm:h-[460px] md:h-[530px] flex items-center justify-center perspective-[1800px] overflow-hidden my-2 sm:my-4"
+          className="relative w-full h-[300px] sm:h-[460px] md:h-[530px] flex items-center justify-center perspective-[1800px] overflow-hidden my-2 sm:my-4"
           style={{ perspective: "1800px" }}
         >
           {/* Previous Circular Button */}
@@ -350,7 +350,7 @@ export default function CertificateCarousel() {
             type="button"
             onClick={handlePrev}
             aria-label="Previous certificate"
-            className="absolute left-1 sm:left-4 md:left-6 lg:left-8 z-50 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-card/95 hover:bg-card border border-border/90 hover:border-primary text-foreground shadow-xl flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer group backdrop-blur-sm"
+            className="absolute left-1 sm:left-4 md:left-6 lg:left-8 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-card/95 hover:bg-card border border-border/90 hover:border-primary text-foreground shadow-xl flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer group backdrop-blur-sm"
           >
             <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-muted-foreground group-hover:text-primary transition-colors -translate-x-0.5" />
           </button>
@@ -360,7 +360,7 @@ export default function CertificateCarousel() {
             type="button"
             onClick={handleNext}
             aria-label="Next certificate"
-            className="absolute right-1 sm:right-4 md:right-6 lg:right-8 z-50 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-card/95 hover:bg-card border border-border/90 hover:border-primary text-foreground shadow-xl flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer group backdrop-blur-sm"
+            className="absolute right-1 sm:right-4 md:right-6 lg:right-8 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-card/95 hover:bg-card border border-border/90 hover:border-primary text-foreground shadow-xl flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer group backdrop-blur-sm"
           >
             <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-muted-foreground group-hover:text-primary transition-colors translate-x-0.5" />
           </button>
@@ -422,6 +422,7 @@ export default function CertificateCarousel() {
               return (
                 <motion.div
                   key={cert.id}
+                  aria-hidden={!isActive}
                   animate={{
                     x: translateX,
                     z: translateZ,
@@ -470,7 +471,7 @@ export default function CertificateCarousel() {
                       </div>
 
                       {/* Centered Window Address Title */}
-                      <div className="flex-1 mx-3 px-2.5 py-0.5 rounded-md bg-card/60 border border-border/60 text-center truncate text-[10px] text-muted-foreground font-sans">
+                      <div className="flex-1 mx-3 px-2.5 py-0.5 rounded-md bg-card/60 border border-border/60 text-center truncate text-[10px] text-foreground font-sans">
                         <span className="font-medium text-foreground">{cert.issuer}</span>
                         <span className="mx-1 opacity-50">·</span>
                         <span>{cert.year}</span>
@@ -478,7 +479,7 @@ export default function CertificateCarousel() {
 
                       {/* Top Right Neutral Document Badge */}
                       <div className="flex items-center gap-1 text-[10px] text-muted-foreground font-semibold">
-                        <span className="text-[9px] uppercase tracking-wider opacity-70">DOC</span>
+                        <span className="text-[10px] uppercase tracking-wider text-foreground">DOC</span>
                       </div>
                     </div>
 
@@ -511,9 +512,9 @@ export default function CertificateCarousel() {
                 Verified Accreditation · {currentCert.year}
               </span>
             </div>
-            <h4 className="font-serif text-xl sm:text-2xl text-foreground font-normal tracking-tight">
+            <h3 className="font-serif text-xl sm:text-2xl text-foreground font-normal tracking-tight">
               {currentCert.title}
-            </h4>
+            </h3>
             <p className="font-sans text-xs sm:text-sm text-muted-foreground">
               Issued by <span className="font-medium text-foreground">{currentCert.issuer}</span>
               {currentCert.subtitle ? ` — ${currentCert.subtitle}` : ""}

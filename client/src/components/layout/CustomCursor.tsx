@@ -43,7 +43,7 @@ export function CustomCursor() {
   }, [isVisible]);
 
   useEffect(() => {
-    const mouseSupport = window.matchMedia("(any-pointer: fine) and (any-hover: hover)");
+    const mouseSupport = window.matchMedia("(min-width: 768px) and (any-pointer: fine) and (any-hover: hover)");
     const nativePreference = window.matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)");
     let point: { x: number; y: number } | null = null;
     let target: Element | null = null;

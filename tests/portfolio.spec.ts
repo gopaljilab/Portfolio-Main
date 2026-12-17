@@ -110,3 +110,30 @@ test("mobile keeps projects in flow and supports both themes", async ({ page }) 
   await expect(page.locator("html")).toHaveClass(/\bdark\b/);
   expect(await hasNoOverflow()).toBe(true);
 });
+
+test("theme toggle stays in sync when switching between mobile and desktop navigation", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Skip intro" }).click();
+  const toggle = page.getByRole("button", { name: /Switch to Nordic/ });
+  await toggle.click();
+  await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(toggle).toHaveAccessibleName(/light mode/);
+  await toggle.click();
+  await expect(page.locator("html")).not.toHaveClass(/\bdark\b/);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await expect(toggle).toHaveAccessibleName(/dark mode/);
+});
+
+test("navigation floats on scroll and follows the active section", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#projects");
+  const header = page.locator("header[data-scrolled]");
+  await expect(header).toHaveAttribute("data-scrolled", "true");
+  await expect(header.locator('nav [aria-current="location"]')).toHaveText("Work");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(header).toHaveAttribute("data-scrolled", "false");
+  await expect(header.locator('nav [aria-current="location"]')).toHaveText("Home");
+});

@@ -46,7 +46,7 @@ export function BackToTop() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 16 }}
           transition={{ duration: 0.2 }}
-          className="fixed bottom-6 right-6 z-40"
+          className="hidden md:block fixed bottom-6 right-6 z-40"
         >
           <button
             onClick={scrollToTop}

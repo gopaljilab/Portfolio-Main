@@ -11,6 +11,28 @@ export function Projects() {
 
   const [useStack, setUseStack] = useState(false);
 
+  useEffect(() => {
+    const mobile = matchMedia("(max-width: 767px) and (prefers-reduced-motion: no-preference)");
+    let dispose: (() => void) | undefined;
+    let active = true;
+    const update = async () => {
+      dispose?.();
+      dispose = undefined;
+      if (!mobile.matches) return;
+      const module = await import("./projectParticles").catch(() => null);
+      if (active && mobile.matches && !dispose) {
+        dispose = module?.startParticles(cardRefs.current.filter((card): card is HTMLElement => !!card));
+      }
+    };
+    mobile.addEventListener("change", update);
+    update();
+    return () => {
+      active = false;
+      mobile.removeEventListener("change", update);
+      dispose?.();
+    };
+  }, []);
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
@@ -75,7 +97,7 @@ export function Projects() {
       ref={sectionRef}
       id="projects"
       data-stacked={useStack}
-      className="relative pt-20 md:pt-28 pb-32 md:pb-48 border-b border-border/80 overflow-visible select-none"
+      className="relative pt-20 md:pt-28 pb-16 md:pb-48 border-b border-border/80 overflow-visible md:select-none"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -124,7 +146,7 @@ export function Projects() {
         {/* ========================================================= */}
         {/* 2. THE MAIN DESIGN: PHYSICAL OVERLAPPING FOLDER STACK      */}
         {/* ========================================================= */}
-        <div className="relative w-full overflow-visible pb-32 md:pb-40">
+        <div className="relative w-full overflow-visible pb-8 md:pb-40">
           {PROJECTS.map((project, index) => {
             // Incremental sticky top: 90px header offset + 14px per stack layer
             const stickyTop = `${90 + index * 14}px`;
@@ -137,7 +159,7 @@ export function Projects() {
                 ref={(el) => (cardRefs.current[index] = el)}
                 id={`project-${project.id}`}
                 style={{ "--project-top": stickyTop, "--project-layer": zIndex } as React.CSSProperties}
-                className={`project-folder relative w-full rounded-[24px] sm:rounded-[32px] md:rounded-[38px] bg-[#FFFFFF] dark:bg-[#1C1916] border-[1.5px] border-[#151515] dark:border-[#38332D] shadow-[0_16px_40px_rgba(0,0,0,0.07)] transition-shadow duration-300 overflow-visible ${
+                className={`project-folder scroll-mt-12 relative w-full rounded-[24px] sm:rounded-[32px] md:rounded-[38px] bg-[#FFFFFF] dark:bg-[#1C1916] border-[1.5px] border-[#151515] dark:border-[#38332D] shadow-[0_16px_40px_rgba(0,0,0,0.07)] transition-shadow duration-300 overflow-visible ${
                   index === 0 ? "mt-0" : "mt-24 sm:mt-28 md:mt-32"
                 }`}
               >
@@ -153,7 +175,7 @@ export function Projects() {
                 </div>
 
                 {/* Main Card Content: Split-Screen Layout */}
-                <div className="p-6 sm:p-8 md:p-10 lg:p-12">
+                <div className="p-5 sm:p-8 md:p-10 lg:p-12">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
 
                     {/* LEFT COLUMN: ~42% Width (Project Details & Actions) */}
@@ -169,7 +191,7 @@ export function Projects() {
                         </div>
 
                         {/* Large Bold Project Title (Responsive Fluid 42px - 60px) */}
-                        <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-sans font-bold tracking-tight text-foreground mb-3 leading-[1.08]">
+                        <h3 className="text-3xl [overflow-wrap:anywhere] sm:text-4xl md:text-5xl lg:text-[54px] font-sans font-bold tracking-tight text-foreground mb-3 leading-[1.08]">
                           {project.title}
                         </h3>
 
@@ -178,14 +200,14 @@ export function Projects() {
                         </p>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2.5">
+                      <div data-project-actions className="flex flex-wrap items-center gap-2">
                         {/* Primary Project CTA: Black pill with subtle colored accent shadow */}
                         <a
                           href={project.primaryCtaLink}
                           data-cursor={project.primaryCtaText}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#111111] text-[#FFFFFF] hover:bg-black font-mono text-xs uppercase tracking-wider font-semibold shadow-md motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.98] transition-all cursor-pointer"
+                          className="inline-flex min-h-11 md:min-h-0 items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-full bg-[#111111] text-[#FFFFFF] hover:bg-black font-mono text-xs uppercase tracking-wider font-semibold shadow-md motion-safe:hover:scale-[1.02] motion-safe:active:scale-[0.98] transition-all cursor-pointer"
                           style={{
                             boxShadow: `0 4px 18px ${project.shadowColor}`,
                           }}
@@ -202,7 +224,7 @@ export function Projects() {
                               href={sec.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary/60 hover:bg-secondary text-foreground border border-border text-xs font-mono uppercase tracking-wider transition-colors"
+                              className="inline-flex min-h-11 md:min-h-0 items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-secondary/60 hover:bg-secondary text-foreground border border-border text-xs font-mono uppercase tracking-wider transition-colors"
                             >
                               {sec.icon === "github" && <Github aria-hidden="true" className="w-3 h-3 text-muted-foreground" />}
                               {sec.icon === "docs" && <FileText aria-hidden="true" className="w-3 h-3 text-primary" />}

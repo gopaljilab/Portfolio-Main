@@ -34,7 +34,7 @@ export function ThemeToggle() {
       onClick={() => setDark((d) => !d)}
       data-cursor="Lights"
       aria-label={dark ? "Switch to Nordic Paper light mode" : "Switch to Nordic Night dark mode"}
-      className="rounded-full text-foreground/80 hover:text-primary hover:bg-primary/10 min-w-[44px] min-h-[44px] transition-colors"
+      className="rounded-full border-foreground/25 text-foreground hover:text-primary hover:bg-primary/10 min-w-[44px] min-h-[44px] transition-colors"
     >
       {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </Button>

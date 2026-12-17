@@ -115,7 +115,6 @@ export function OpenSourceTransitMap({ onOpenRepo, reducedMotion }: TransitMapPr
                     id={stationId}
                     role="button"
                     tabIndex={0}
-                    aria-label={`Inspect ${repo.name} contributions: ${repo.prs.length} merged pull requests`}
                     aria-haspopup="dialog"
                     transform={`translate(${terminalX} ${y})`}
                     onFocus={(event) => {
@@ -145,7 +144,7 @@ export function OpenSourceTransitMap({ onOpenRepo, reducedMotion }: TransitMapPr
             );
           })}
 
-          <a href="https://github.com/gopaljilab" target="_blank" rel="noopener noreferrer" aria-label="Open the gopaljilab GitHub profile">
+          <a href="https://github.com/gopaljilab" target="_blank" rel="noopener noreferrer">
             <g transform={`translate(${terminalX} ${trunkY})`}>
               <circle r={stationRadius} className="fill-card stroke-foreground" strokeWidth={compact ? 1.8 : 2.5} />
               <Github x={compact ? -6 : -9} y={compact ? -6 : -9} width={compact ? 12 : 18} height={compact ? 12 : 18} className="text-foreground" aria-hidden="true" />

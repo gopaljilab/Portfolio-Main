@@ -238,14 +238,14 @@ export function TrophyCabinet() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => handleCategorySelect(cat)}
-                  className={`px-3.5 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                  className={`min-h-11 sm:min-h-0 px-3.5 py-1.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer ${
                     isActive
                       ? "bg-primary text-primary-foreground font-semibold shadow-sm ring-2 ring-primary/20 scale-[1.02]"
                       : "bg-secondary/70 text-muted-foreground hover:text-foreground hover:bg-secondary border border-border/60"
                   }`}
                 >
                   {cat}
-                  <span className={`ml-1.5 text-[10px] ${isActive ? "text-primary-foreground/90 font-bold" : "opacity-60"}`}>
+                  <span className={`ml-1.5 text-[10px] ${isActive ? "text-primary-foreground font-bold" : "text-foreground"}`}>
                     ({count})
                   </span>
                 </button>
@@ -268,7 +268,7 @@ export function TrophyCabinet() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => handleYearSelect(year)}
-                    className={`px-2.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                    className={`min-h-11 sm:min-h-0 px-2.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-wider transition-all duration-200 cursor-pointer ${
                       isActive
                         ? "bg-foreground text-background font-semibold shadow-sm"
                         : "bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary border border-border/50"
@@ -296,7 +296,7 @@ export function TrophyCabinet() {
                 onClick={handlePrev}
                 disabled={total <= 1}
                 aria-label="Previous trophy"
-                className="w-9 h-9 rounded-full bg-secondary hover:bg-secondary/80 disabled:opacity-40 disabled:cursor-not-allowed border border-border flex items-center justify-center transition-colors cursor-pointer text-foreground"
+                className="size-11 sm:size-9 rounded-full bg-secondary hover:bg-secondary/80 disabled:opacity-40 disabled:cursor-not-allowed border border-border flex items-center justify-center transition-colors cursor-pointer text-foreground"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -305,7 +305,7 @@ export function TrophyCabinet() {
                 onClick={handleNext}
                 disabled={total <= 1}
                 aria-label="Next trophy"
-                className="w-9 h-9 rounded-full bg-secondary hover:bg-secondary/80 disabled:opacity-40 disabled:cursor-not-allowed border border-border flex items-center justify-center transition-colors cursor-pointer text-foreground"
+                className="size-11 sm:size-9 rounded-full bg-secondary hover:bg-secondary/80 disabled:opacity-40 disabled:cursor-not-allowed border border-border flex items-center justify-center transition-colors cursor-pointer text-foreground"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>

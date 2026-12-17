@@ -141,7 +141,7 @@ export function Skills() {
             <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground font-semibold">
               System Design Pipeline &amp; Architectural Connections
             </span>
-            <span className="text-[11px] font-mono text-primary/80 hidden sm:inline-block">
+            <span className="text-[11px] font-mono text-foreground hidden sm:inline-block">
               Click to view referenced builds →
             </span>
           </div>

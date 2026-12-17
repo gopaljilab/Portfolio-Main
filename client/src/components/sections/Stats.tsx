@@ -1,92 +1,125 @@
-import { PROJECTS } from "@/data/projects";
-import { OPEN_SOURCE_STATS } from "@/data/openSourceContributions";
-import { motion } from "motion/react";
-import { GitMerge, Layers3, Code2, BookOpen } from "lucide-react";
-import { LeetCodeActivity } from "@/components/sections/DualContributionTracker";
+import "@fontsource/poppins/latin-600.css";
+import "@fontsource/poppins/latin-700.css";
+import "@fontsource/poppins/latin-900.css";
+import { FaGithub } from "react-icons/fa";
+import "./rewind.css";
+import { LEETCODE } from "@/data/leetCodeActivity";
 
-const stats = [
-  {
-    value: String(PROJECTS.length),
-    label: "Featured Builds",
-    sub: "Full-Stack, AI & Systems",
-    icon: Layers3,
-  },
-  {
-    value: String(OPEN_SOURCE_STATS.mergedPRs),
-    label: "Merged PRs Featured",
-    sub: "Across open-source repos",
-    icon: GitMerge,
-  },
-  {
-    value: "1",
-    label: "Industry Internship",
-    sub: "NativeSoftTech",
-    icon: Code2,
-  },
-  {
-    value: "10",
-    label: "Certifications",
-    sub: "Microsoft Fabric, Postman, SIH 2025",
-    icon: BookOpen,
-  },
+// Viewports into the supplied 2304 × 1105 Rewind export. Keep the original
+// activity cells and badge artwork without inferring daily submission counts.
+function RewindArt({ box, className }: {
+  box: [number, number, number, number];
+  className: string;
+}) {
+  return (
+    <svg aria-hidden="true" viewBox={box.join(" ")} className={className}>
+      <image href="/codolio-rewind-2026.png" width="2304" height="1105" />
+    </svg>
+  );
+}
+
+const traits = ["Marathoner", "Weekender", "Practitioner", "Builder"];
+const activity = [
+  ["207", "active days"],
+  ["48", "day streak"],
+  ["Wed", "power day"],
 ];
 
 export function Stats() {
   return (
-    <section className="py-16 md:py-20 border-b border-border bg-card/60 transition-colors overflow-x-clip w-full max-w-full">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        
-        {/* Section Chapter Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 pb-5 border-b border-border gap-4">
-          <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-muted-foreground block mb-1">
-              Index / 00
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-serif text-foreground font-normal">
-              Snapshot &amp; Engineering Activity
-            </h2>
+    <section id="rewind" aria-labelledby="rewind-title" className="border-b border-border bg-white py-12 dark:bg-background md:py-16">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="rewind">
+          <div className="rewind-heading">
+            <h2 id="rewind-title">My 2026 in Code</h2>
+            <a href="/codolio-rewind-2026.png" target="_blank" rel="noopener noreferrer"
+              aria-label="View original Codolio Rewind 2026" className="flex items-center gap-[0.32em]">
+              <span>Cod<span className="text-[#fa7900] dark:text-orange-400">olio</span></span>
+              <RewindArt box={[1858, 36, 259, 46]} className="w-[4.62em] dark:invert dark:mix-blend-screen" />
+              2026
+            </a>
           </div>
-          <p className="text-sm font-sans text-muted-foreground max-w-md">
-            Verifiable metrics spanning full-stack delivery, open-source governance, and algorithmic problem-solving.
-          </p>
-        </div>
 
-        {/* 4-Item Numerical Highlights Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-12">
-          {stats.map((stat, index) => {
-            const Icon = stat.icon;
-            return (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                className="bg-card border border-border rounded-xl p-5 sm:p-6 shadow-sm flex flex-col justify-between hover:border-primary/50 transition-colors group"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-8 h-8 rounded-lg bg-secondary border border-border flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <span className="font-mono text-[11px] text-muted-foreground">0{index + 1}</span>
-                </div>
+          <div className="rewind-grid">
+            <div className="rewind-card rewind-profile text-[#5b3423] dark:text-[#ffdfc4]">
+              <div className="flex items-center gap-[0.8em]">
+                <RewindArt box={[75, 141, 134, 134]} className="size-[4.75em] shrink-0 rounded-full" />
                 <div>
-                  <div className="text-4xl sm:text-5xl font-serif text-foreground font-normal tracking-tight mb-1">
-                    {stat.value}
-                  </div>
-                  <div className="text-xs font-mono uppercase tracking-wider text-foreground font-medium mb-1">
-                    {stat.label}
-                  </div>
-                  <div className="text-xs text-muted-foreground font-sans">
-                    {stat.sub}
-                  </div>
+                  <h3 className="text-[1.14em] font-bold">Gopal Gupta</h3>
+                  <p className="mt-[0.5em] text-[0.88em] text-[#995d4b] dark:text-[#f5bc99]">2026 Rewind</p>
                 </div>
-              </motion.div>
-            );
-          })}
-        </div>
+              </div>
+              <div>
+                <h3 className="rewind-caption">Coding DNA</h3>
+                <p className="my-[0.52em] inline-block rounded-[0.55em] bg-[#f87b00] px-[0.8em] py-[0.44em] font-black tracking-[0.09em] text-white dark:bg-[#ff993b] dark:text-[#34200f]">M · W · P · B</p>
+                <ul className="grid grid-cols-2 gap-x-1 gap-y-[0.5em] text-[0.93em]">
+                  {traits.map(trait => (
+                    <li key={trait}><b className="mr-[0.5em] font-black text-[#d46300] dark:text-orange-300">{trait[0]}</b>{trait}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="rewind-caption mb-[0.4em]">Connected platforms</h3>
+                <a href={LEETCODE.profile} target="_blank" rel="noopener noreferrer"
+                  aria-label="Eight connected platforms. View LeetCode profile" className="block w-[83%] rounded-lg">
+                  <RewindArt box={[78, 582, 526, 59]} className="w-full rounded-lg dark:bg-[#ffddbd] dark:p-1" />
+                </a>
+              </div>
+              <div className="rewind-score">
+                <p className="rewind-number text-[#d46600] dark:text-[#ffa355]">710</p>
+                <p className="font-bold">Codolio C-Score</p>
+              </div>
+            </div>
 
-        <LeetCodeActivity />
+            <div className="rewind-card rewind-activity bg-white text-[#705c51] dark:bg-[#1e3029] dark:text-[#d7eddf]">
+              <dl className="grid grid-cols-3 text-center">
+                {activity.map(([value, label]) => (
+                  <div key={label} className="flex flex-col-reverse gap-[0.25em]">
+                    <dt>{label}</dt>
+                    <dd className={`rewind-number ${value === "Wed" ? "text-[#199c91] dark:text-[#64ded1]" : "text-[#3a8c53] dark:text-[#85df9c]"}`}>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <RewindArt box={[833, 295, 890, 121]} className="w-full dark:[filter:invert(1)_hue-rotate(180deg)_brightness(1.65)] dark:mix-blend-screen" />
+            </div>
+
+            <div className="rewind-card rewind-peak bg-[#e5f5e9] text-[#365c41] dark:bg-[#213c2c] dark:text-[#cef2d6]">
+              <h3>Peak day</h3>
+              <div>
+                <p className="rewind-number mb-[0.12em] text-[#388b51] dark:text-[#84e59e]">APR 6</p>
+                <p>43 submissions</p>
+              </div>
+            </div>
+
+            <a href="https://github.com/gopaljilab" target="_blank" rel="noopener noreferrer"
+              className="rewind-card rewind-github bg-[#dcf5f2] text-[#255f5a] dark:bg-[#153936] dark:text-[#c0f4ed]">
+              <span className="flex items-center gap-[0.4em]"><FaGithub className="text-[#202321] dark:text-white" aria-hidden="true" /> GitHub · Builder</span>
+              <strong className="rewind-number text-[#1a9b90] dark:text-[#55e0cf]">1,300</strong>
+              <span>contributions</span>
+            </a>
+
+            <div className="rewind-details">
+              <div className="rewind-card bg-[#fff3c7] text-[#564424] dark:bg-[#423719] dark:text-[#ffe7ae]">
+                <h3>Codolio Rank</h3>
+                <p><strong className="rewind-number mb-[0.18em] text-[2em] text-[#c48a13] dark:text-[#ffce5d]">Top 22%</strong>
+                  <span className="block text-[0.93em] leading-tight">#1 at Bangalore Technological Institute - [BTI]</span>
+                </p>
+              </div>
+              <div className="rewind-card bg-[#fff3f0] text-[#734236] dark:bg-[#422b29] dark:text-[#ffd5cd]">
+                <h3 className="flex items-center justify-between">#1 Platform <FaGithub aria-hidden="true" className="text-[2em] text-black dark:text-white" /></h3>
+                <p><strong className="rewind-number mb-[0.25em] text-[1.28em] text-[#d96141] dark:text-[#ff957b]">GitHub</strong>1,300<br /> contributions</p>
+              </div>
+              <div className="rewind-card bg-[#fff6df] text-[#7e5120] dark:bg-[#3c3222] dark:text-[#ffe1a8]">
+                <h3>1 badge</h3>
+                <RewindArt box={[1592, 951, 78, 84]} className="rewind-badge w-[2.8em]" />
+              </div>
+              <div className="rewind-card bg-[#edf9f6] text-[#295956] dark:bg-[#223d39] dark:text-[#c4f3ed]">
+                <h3>Personality</h3>
+                <p><strong className="rewind-number mb-[0.25em] text-[1.28em] text-[#179d91] dark:text-[#62dfce]">Architect</strong>DEV · BUILD</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -4,7 +4,6 @@ const MAX_HITS = 10;
 const TRAIL = 16;
 const TRAIL_LIFE = 1.6;
 const config = {
-  color: [0.149, 0.678, 1],
   intensity: 0.7,
   cellScale: 16,
   vignette: 0.85,
@@ -281,11 +280,10 @@ void main(){
   vec3 hot = uColor * e + max(e - 0.75, 0.0) * 0.45 * (uColor + 0.5) + (uColor + 0.4) * burn * 2.0;
   vec3 glow = hot / (1.0 + 0.5 * max(max(hot.r, hot.g), hot.b));
   float glowA = clamp(max(max(glow.r, glow.g), glow.b), 0.0, 1.0);
-  vec3 ink = pow(uColor, vec3(1.5)) * 0.85;
   float inkA = clamp((lines * 0.8 + fills * 0.4) * gain + burn, 0.0, 0.9);
   float darkMix = clamp((1.0 - uLight) * 1.4 - 0.2, 0.0, 1.0);
   float alpha = mix(inkA, glowA, darkMix);
-  vec3 col = min(mix(ink * inkA, glow, darkMix), vec3(alpha));
+  vec3 col = min(mix(uColor * inkA, glow, darkMix), vec3(alpha));
   outColor = vec4(col, alpha);
   outEmission = vec4(hot, 1.0);
 }`;
@@ -354,9 +352,8 @@ void main(){
   float bMax = max(max(bloom.r, bloom.g), bloom.b);
   vec3 darkCol = scene.rgb + bloom;
   float darkA = max(scene.a, clamp(bMax, 0.0, 1.0));
-  vec3 ink = pow(uColor, vec3(1.5)) * 0.85;
   float inkA = clamp(bMax * 0.22, 0.0, 0.28);
-  vec3 lightCol = scene.rgb * (1.0 - inkA) + ink * inkA;
+  vec3 lightCol = scene.rgb * (1.0 - inkA) + uColor * inkA;
   float lightA = scene.a * (1.0 - inkA) + inkA;
   float darkMix = clamp((1.0 - uLight) * 1.4 - 0.2, 0.0, 1.0);
   float alpha = mix(lightA, darkA, darkMix);
@@ -536,7 +533,15 @@ export function mountForceField(output: HTMLCanvasElement, hero: HTMLElement) {
     Math.min(Math.max(value, min), max);
 
   const root = document.documentElement;
-  let pageLight = root.classList.contains("dark") ? 0 : 1;
+  // Read the resolved text-primary RGB once per theme, outside the render loop.
+  function readTheme() {
+    const rgb = getComputedStyle(output).color.match(/\d+/g)!;
+    return {
+      color: rgb.slice(0, 3).map(channel => Number(channel) / 255),
+      pageLight: root.classList.contains("dark") ? 0 : 1,
+    };
+  }
+  let theme = readTheme();
   const hitPos = new Float32Array(MAX_HITS * 2);
   const hitTime = new Float32Array(MAX_HITS).fill(-999);
   let hitIndex = 0;
@@ -601,7 +606,7 @@ export function mountForceField(output: HTMLCanvasElement, hero: HTMLElement) {
   function render() {
     const width = output.width;
     const height = output.height;
-    const [r, g, b] = config.color;
+    const { color: [r, g, b], pageLight } = theme;
 
     gl!.bindFramebuffer(gl!.FRAMEBUFFER, sceneTarget.framebuffer);
     gl!.viewport(0, 0, width, height);
@@ -800,7 +805,7 @@ export function mountForceField(output: HTMLCanvasElement, hero: HTMLElement) {
   hero.addEventListener("pointerleave", onPointerLeave);
   hero.addEventListener("pointercancel", onPointerLeave);
   const themeObserver = new MutationObserver(() => {
-    pageLight = root.classList.contains("dark") ? 0 : 1;
+    theme = readTheme();
   });
   themeObserver.observe(root, { attributes: true, attributeFilter: ["class"] });
   const observer = new ResizeObserver(() => {

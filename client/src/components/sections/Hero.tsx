@@ -21,7 +21,7 @@ export function Hero() {
         const { mountForceField } = await import("./heroField");
         if (cancelled || !motion.matches || dispose || !hero) return;
         const canvas = document.createElement("canvas");
-        canvas.className = "absolute inset-0 size-full pointer-events-none";
+        canvas.className = "absolute inset-0 size-full pointer-events-none text-primary transition-none";
         canvas.setAttribute("aria-hidden", "true");
         hero.prepend(canvas);
         dispose = () => canvas.remove();

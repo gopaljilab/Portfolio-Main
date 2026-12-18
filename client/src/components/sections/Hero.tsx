@@ -7,52 +7,6 @@ export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const hero = heroRef.current;
-    if (!hero) return;
-    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-    let dispose: (() => void) | undefined;
-    let cancelled = false;
-
-    async function updateField() {
-      dispose?.();
-      dispose = undefined;
-      if (!motion.matches || cancelled) return;
-      try {
-        const { mountForceField } = await import("./heroField");
-        if (cancelled || !motion.matches || dispose || !hero) return;
-        const canvas = document.createElement("canvas");
-        canvas.className = "absolute inset-0 size-full pointer-events-none text-primary transition-none";
-        canvas.setAttribute("aria-hidden", "true");
-        hero.prepend(canvas);
-        dispose = () => canvas.remove();
-        const stop = mountForceField(canvas, hero);
-        if (!stop) {
-          canvas.remove();
-          return;
-        }
-        dispose = () => {
-          stop();
-          canvas.remove();
-        };
-      } catch {
-        // Keep the architectural grid when WebGL or the optional chunk is unavailable.
-        dispose?.();
-      }
-    }
-
-    // Avoid running two GPU effects while the introductory dialog is visible.
-    if (!document.querySelector("dialog[open]")) void updateField();
-    window.addEventListener("portfolio:preloader-complete", updateField, { once: true });
-    motion.addEventListener("change", updateField);
-    return () => {
-      cancelled = true;
-      window.removeEventListener("portfolio:preloader-complete", updateField);
-      motion.removeEventListener("change", updateField);
-      dispose?.();
-    };
-  }, []);
-
-  useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {

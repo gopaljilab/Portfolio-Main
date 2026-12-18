@@ -168,22 +168,3 @@ test("theme switching still works when storage is disabled", async ({ page }) =>
   await page.getByRole("button", { name: /Switch to Nordic Paper/ }).click();
   await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
 });
-
-test("hero force field respects motion preferences and leaves hero links interactive", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  const field = page.locator("#home > canvas");
-  await expect(page.locator("#home h1")).toBeVisible();
-  await expect(field).toHaveCount(0);
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  if (await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2")))) {
-    await expect(field).toBeVisible();
-    await expect(field).toHaveCSS("pointer-events", "none");
-    await expect(field).toHaveAttribute("aria-hidden", "true");
-    await page.mouse.click(80, 160);
-    await expect(field).toHaveCount(1);
-  }
-  await page.locator('#home a[href="#projects"]').click({ trial: true });
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(field).toHaveCount(0);
-});

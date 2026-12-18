@@ -128,14 +128,12 @@ export function Navbar() {
             : "pointer-events-none px-2 sm:px-4"
         }`}
       >
-        <div className={`pointer-events-auto mx-auto w-full shrink-0 ${
+        <div className={`pointer-events-auto mx-auto shrink-0 ${
           isMobileMenuOpen
-            ? "border-b border-border/70 px-4 sm:px-6"
-            : `max-w-[84rem] rounded-full border py-1.5 pl-4 pr-1.5 sm:pl-5 motion-safe:transition-[margin,background-color,border-color,box-shadow] motion-safe:duration-300 ${
-                isScrolled
-                  ? "mt-2 sm:mt-2.5 border-foreground/20 bg-card/95 shadow-[0_6px_24px_rgba(20,18,15,0.09)] backdrop-blur-xl"
-                  : "mt-3 sm:mt-4 border-transparent bg-transparent"
-              }`
+            ? "w-full border-b border-border/70 px-4 sm:px-6"
+            : isScrolled
+              ? "w-full max-w-[84rem] rounded-full border py-1.5 pl-4 pr-1.5 sm:pl-5 mt-2 sm:mt-2.5 border-foreground/20 bg-card/95 shadow-[0_6px_24px_rgba(20,18,15,0.09)] backdrop-blur-xl motion-safe:transition-colors motion-safe:duration-300"
+              : "cover-nav"
         }`}>
           <div className={`flex items-center justify-between gap-2 ${isMobileMenuOpen ? "h-[4.5rem] sm:h-20" : ""}`}>
             <a

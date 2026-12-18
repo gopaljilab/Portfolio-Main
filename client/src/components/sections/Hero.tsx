@@ -1,6 +1,8 @@
 import { useRef, useEffect } from "react";
-import { MapPin, Download, ArrowRight, Github, Linkedin } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowDown, ArrowUpRight, Github, Linkedin } from "lucide-react";
+import { PROJECTS } from "@/data/projects";
+import { OPEN_SOURCE_STATS } from "@/data/openSourceContributions";
+import "./hero.css";
 import { gsap } from "@/lib/gsap";
 
 export function Hero() {
@@ -41,139 +43,47 @@ export function Hero() {
   }, []);
 
   return (
-    <section
-      id="home"
-      ref={heroRef}
-      className="relative pt-24 pb-16 md:pt-44 md:pb-24 overflow-x-clip border-b border-border bg-background w-full max-w-full"
-    >
-      {/* Subtle architectural grid lines */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.05]" aria-hidden="true">
-        <div className="w-full h-full bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          
-          {/* Left: Editorial Hero Content (7 cols on lg) */}
-          <div className="lg:col-span-7 text-left">
-            
-            {/* Eyebrow Label */}
-            <div className="hero-label-reveal inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary text-foreground/80 border border-border mb-4 sm:mb-6 text-xs font-mono tracking-wider uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-              <span>Java Full-Stack Developer · UI-Focused Engineer</span>
-            </div>
-
-            {/* Editorial Serif Headline */}
-            <h1 id="portfolio-heading" tabIndex={-1} className="hero-title-reveal text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-serif text-foreground tracking-tight leading-[0.98] mb-6 focus-visible:outline-0">
-              Crafting <span className="italic font-normal text-primary">thoughtful</span> digital experiences.
-            </h1>
-
-            {/* Supporting Copy */}
-            <p className="hero-sub-reveal text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mb-5 sm:mb-8 font-sans">
-              I specialize in architecting resilient backend services and REST APIs with{" "}
-              <strong className="text-foreground font-semibold">Java &amp; Spring Boot</strong>, paired with intuitive, high-performance interfaces built in{" "}
-              <strong className="text-foreground font-semibold">React &amp; TypeScript</strong>. Driven by clean architecture, system design, and open-source craftsmanship.
-            </p>
-
-            {/* Metadata Chips: Location & Availability */}
-            <div className="hero-sub-reveal flex flex-wrap items-center gap-4 text-xs font-mono text-muted-foreground mb-5 pb-4 sm:mb-9 sm:pb-6 border-b border-border/80">
-              <div className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-primary" />
-                <span>Bengaluru, Karnataka, India</span>
-              </div>
-              <span className="text-border">/</span>
-              <div className="flex items-center gap-2">
-                <span className="relative flex h-2 w-2">
-                  <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
-                </span>
-                <span className="text-foreground font-medium">Available for full-time roles &amp; open source</span>
-              </div>
-            </div>
-
-            {/* Call to Actions & Social Links */}
-            <div className="hero-actions-reveal flex flex-wrap items-center gap-4">
-              <Button
-                asChild
-                className="rounded-full px-7 h-12 bg-primary text-primary-foreground hover:bg-primary/90 font-mono text-xs uppercase tracking-wider shadow-sm transition-all hover:-translate-y-0.5"
-              >
-                <a href="#projects" className="flex items-center gap-2">
-                  <span>Explore My Work</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </Button>
-
-              <Button
-                asChild
-                variant="outline"
-                className="rounded-full px-6 h-12 border-border bg-card hover:bg-secondary text-foreground font-mono text-xs uppercase tracking-wider transition-all hover:-translate-y-0.5"
-              >
-                <a href="/resume.pdf" download="Gopal_Gupta_Resume.pdf" className="flex items-center gap-2">
-                  <span>Download CV</span>
-                  <Download className="w-3.5 h-3.5" />
-                </a>
-              </Button>
-
-              <div className="flex items-center gap-2 pl-2">
-                <a
-                  href="https://github.com/gopaljilab"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-full bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                  aria-label="Visit Gopal Gupta's GitHub profile (@gopaljilab)"
-                  title="GitHub Profile"
-                >
-                  <Github className="w-4 h-4" aria-hidden="true" />
-                  <span className="sr-only">GitHub</span>
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/guptagopal001/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-full bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                  aria-label="Visit Gopal Gupta's LinkedIn profile (guptagopal001)"
-                  title="LinkedIn Profile"
-                >
-                  <Linkedin className="w-4 h-4" aria-hidden="true" />
-                  <span className="sr-only">LinkedIn</span>
-                </a>
-              </div>
+    <section id="home" ref={heroRef} className="cover bg-background text-foreground">
+      <div className="cover-layout">
+        <div className="cover-copy">
+          <p className="hero-label-reveal cover-status">Open to internships</p>
+          <h1 id="portfolio-heading" tabIndex={-1} className="hero-title-reveal focus-visible:outline-0">
+            Engineering ideas<br />into <em className="text-primary">impact.</em>
+          </h1>
+          <div className="hero-sub-reveal">
+            <p>I’m Gopal Gupta, a Java full-stack developer building reliable backend systems and thoughtful web experiences.</p>
+            <ul className="cover-stack" aria-label="Core technologies">
+              {["Java", "Spring Boot", "React", "PostgreSQL"].map(skill => <li key={skill}>{skill}</li>)}
+            </ul>
+          </div>
+          <div className="hero-actions-reveal cover-actions">
+            <a href="#projects" className="bg-primary text-primary-foreground hover:bg-primary/90">
+              Explore my work <ArrowUpRight aria-hidden="true" />
+            </a>
+            <a href="/resume.pdf" download="Gopal_Gupta_Resume.pdf" className="border border-current hover:text-primary">
+              Download CV <ArrowDown aria-hidden="true" />
+            </a>
+            <div className="cover-social">
+              <a href="https://github.com/gopaljilab" target="_blank" rel="noopener noreferrer" aria-label="Gopal Gupta on GitHub">
+                <Github aria-hidden="true" fill="currentColor" />
+              </a>
+              <a href="https://www.linkedin.com/in/guptagopal001/" target="_blank" rel="noopener noreferrer" aria-label="Gopal Gupta on LinkedIn">
+                <Linkedin aria-hidden="true" />
+              </a>
             </div>
           </div>
-
-          {/* Right: Architectural Portrait Frame (5 cols on lg) */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end w-full">
-            <div className="hero-portrait-frame relative w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[400px] mx-auto lg:mr-0">
-              {/* Asymmetrical Paper Framing Backing */}
-              <div className="absolute -inset-2 sm:-inset-3 rounded-2xl border border-primary/25 bg-secondary/40 -rotate-1 pointer-events-none" />
-              <div className="absolute inset-0 rounded-2xl border border-border bg-card shadow-sm rotate-1 pointer-events-none" />
-
-              {/* Main Photo / Interactive Video Container */}
-              <div className="relative rounded-2xl border border-border bg-card overflow-hidden p-2.5 shadow-md">
-                <div className="aspect-[4/5] w-full rounded-xl overflow-hidden bg-secondary relative">
-                  <img
-                    src="/profile.webp"
-                    srcSet="/profile-small.webp 420w, /profile.webp 760w"
-                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 360px, 300px"
-                    width={760}
-                    height={760}
-                    fetchpriority="high"
-                    alt="Gopal Gupta — Java Full-Stack Developer"
-                    className="w-full h-full object-cover object-top select-none transition-transform duration-700 ease-out hover:scale-105"
-                    loading="eager"
-                  />
-                </div>
-
-                {/* Editorial Caption Plate */}
-                <div className="pt-3 pb-1 px-1 flex items-center justify-between text-xs font-mono text-muted-foreground">
-                  <span className="tracking-wider uppercase font-semibold text-foreground">Gopal Gupta</span>
-                  <span className="text-[11px]">B.E. CSE ’28 · Bengaluru</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
+          <ul className="cover-stats" aria-label="Portfolio highlights">
+            <li><em>{PROJECTS.length}</em> Featured builds</li>
+            <li><em>{OPEN_SOURCE_STATS.mergedPRs}</em> PRs merged</li>
+            <li><em>2</em> Internships</li>
+          </ul>
         </div>
+        <figure>
+          <div className="hero-portrait-frame">
+            <div className="cover-photo" role="img" aria-label="Portrait of Gopal Gupta" />
+          </div>
+          <figcaption>Gopal Gupta <span /> Bengaluru, India</figcaption>
+        </figure>
       </div>
     </section>
   );

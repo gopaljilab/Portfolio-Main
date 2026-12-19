@@ -12,7 +12,12 @@ test("scrolling at the entry screen reveals the hero, and the intro can be repla
   await page.mouse.wheel(0, 400);
   await expect(intro).toHaveCount(0);
   await expect(page.locator("#portfolio-heading")).toBeFocused();
+  await expect(page.locator("#portfolio-heading")).toHaveCSS("outline-style", "none");
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await page.keyboard.press("Tab");
+  const work = page.getByRole("link", { name: "Explore my work" });
+  await expect(work).toBeFocused();
+  await expect(work).toHaveCSS("outline-style", "solid");
 
   await page.reload();
   await expect(intro).not.toBeVisible();

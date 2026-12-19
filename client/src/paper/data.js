@@ -179,39 +179,6 @@ export const projectData = [
   ],
 ];
 
-export const timeline = [
-  [
-    "May–Aug 2026",
-    "Project Admin & Contributor",
-    "GirlScript Summer of Code",
-    "Managing repository roadmaps, triaging issues, mentoring participants and reviewing pull requests for full-stack modules.",
-  ],
-  [
-    "Jan–Feb 2026",
-    "ECWoC’26 Contributor",
-    "Elite Coders",
-    "Contributed Spring Boot request-mapping fixes, DAO test refactoring and collaborative pull request reviews.",
-  ],
-  [
-    "Nov 2025–Jan 2026",
-    "Open Source Contributor",
-    "Social Winter of Code 2025",
-    "Fixed pagination, contributed OpenAPI documentation and improved the contributor onboarding guide.",
-  ],
-  [
-    "Dec 2024–Feb 2025",
-    "Java Intern",
-    "NativeSoftTech",
-    "Built REST endpoints for an employee management module, worked with Spring Boot and Hibernate, and tested and debugged authentication logic.",
-  ],
-  [
-    "Jul–Sep 2023",
-    "Java with JSP Training",
-    "Arcane Programming Infotech",
-    "Completed Java Server Pages and MVC training, building a CRUD student portal using JSP, Servlets and JDBC.",
-  ],
-];
-
 export const rooms = [
   ["/gallery/aws-builder-meetup.jpg", "AWS Builder Community Meetup", "Bengaluru · AWS Builder Center"],
   ["/gallery/uipath-community-meetup.jpg", "UiPath Community Meetup", "Bengaluru · AI & automation"],
@@ -270,10 +237,3 @@ export const trophies = [
     "Open-source contribution through Social Winter of Code.",
   ],
 ];
-
-timeline.splice(4, 0, [
-  "Dec 2024–Jan 2025",
-  "SQL Intern",
-  "RD Infro Technology",
-  "Wrote more than 30 queries, normalized 10,000 records across 12 tables and created indexed views for monthly reports.",
-]);

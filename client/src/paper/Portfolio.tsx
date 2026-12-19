@@ -1,3 +1,4 @@
+import { CareerTickets } from "./CareerTickets";
 import { ContributionExplorer } from "./ContributionExplorer";
 import { Skills } from "./Skills";
 import { Hands } from "./Hands";
@@ -285,23 +286,7 @@ export function Portfolio() {
             <Skills />
           </div>
         </section>
-        <section className="section tinted" id="experience">
-          <div className="wrap">
-            <div className="section-head">
-              <div>
-                <div className="eyebrow">Career ledger</div>
-                <h2 className="heading">
-                  Experience &amp; <em>open source.</em>
-                </h2>
-              </div>
-              <p>
-                Java development, project mentorship, open-source contributions
-                and hands-on training.
-              </p>
-            </div>
-            <div className="timeline" id="timeline"></div>
-          </div>
-        </section>
+        <CareerTickets />
         <AcademicAscent />
         <section className="section tinted" id="achievements">
           <div className="wrap">

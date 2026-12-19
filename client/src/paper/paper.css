@@ -722,40 +722,6 @@ section {
   color: var(--muted);
   font-size: 13px;
 }
-.timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-.timeline-row {
-  display: grid;
-  grid-template-columns: 160px 1fr 1.65fr;
-  gap: 30px;
-  border-bottom: 1px solid var(--line);
-  padding: 21px 0;
-  align-items: start;
-}
-.timeline-row:last-child {
-  border: 0;
-}
-.timeline-row .date {
-  font-size: 12px;
-  color: var(--accent);
-  font-weight: bold;
-}
-.timeline-row h3 {
-  font: 400 28px/1 Editorial;
-  margin: 0 0 6px;
-}
-.timeline-row p {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 0;
-}
-.timeline-row .org {
-  font-size: 12px;
-  font-weight: 700;
-}
 .credentials {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
@@ -1117,10 +1083,6 @@ dialog img {
   }
   .skill-detail {
     position: static;
-  }
-  .timeline-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
   }
   .rooms {
     grid-template-columns: 1fr 1fr;

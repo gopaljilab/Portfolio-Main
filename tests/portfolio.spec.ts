@@ -314,3 +314,31 @@ test("Academic Ascent follows page scroll and year shortcuts", async ({ page }) 
   await expect(panel).toContainText("J A S Inter College, Khurja");
   await expect(panel).toContainText("UP Board");
 });
+
+test("Career Tickets follows scrolling and supports direct selection", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#experience");
+  const section = page.locator("#experience");
+  const card = section.locator('article[aria-hidden="false"]');
+  await expect(section.locator("h2")).toBeInViewport();
+  await expect(section.locator("article")).toHaveCount(6);
+  await expect(section).not.toHaveClass(/compact/);
+  for (const step of [4, 5, 0]) {
+    await section.evaluate((el, i) => {
+      const panel = el.firstElementChild as HTMLElement;
+      window.scrollTo({
+        top: scrollY + el.getBoundingClientRect().top - 80 +
+          (el.clientHeight - panel.offsetHeight) * i / 5,
+        behavior: "instant",
+      });
+    }, step);
+    await expect(card).toContainText(["Project Admin", "", "", "", "SQL Intern", "Java with JSP"][step]);
+    await expect(card).toBeInViewport({ ratio: .95 });
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(section).toHaveClass(/compact/);
+  await section.getByRole("button", { name: "NativeSoftTech" }).click();
+  await expect(card).toContainText("Java Intern");
+  await page.keyboard.press("ArrowRight");
+  await expect(card).toContainText("SQL Intern");
+});

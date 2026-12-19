@@ -4,16 +4,9 @@ import {
   docs,
   urls,
   projectData,
-  timeline,
   rooms,
   trophies,
 } from "./data";
-document.getElementById("timeline").innerHTML = timeline
-  .map(
-    (t) =>
-      `<div class="timeline-row"><div class="date">${t[0]}</div><div><h3>${t[1]}</h3><div class="org">${t[2]}</div></div><p>${t[3]}</p></div>`,
-  )
-  .join("");
 const $ = (s) => document.querySelector(s),
   all = (s) => Array.from(document.querySelectorAll(s)),
   root = document.documentElement,
@@ -686,7 +679,7 @@ const io = new IntersectionObserver(
   { rootMargin: "0px 0px -5% 0px" },
 );
 all(
-  ".section-head,.rewind-grid>.card,.explorer,.activity,.skill,.timeline-row,.archive,.room,.trophy-layout,.quote",
+  ".section-head,.rewind-grid>.card,.explorer,.activity,.skill,.archive,.room,.trophy-layout,.quote",
 ).forEach((el) => {
   el.classList.add("reveal");
   io.observe(el);

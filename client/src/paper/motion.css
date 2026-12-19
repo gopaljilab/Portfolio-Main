@@ -61,7 +61,6 @@ button.social,
 .stack,
 .proof span,
 .trophy-list button,
-.timeline-row .org,
 .skill span {
   font-size: 14px;
 }
@@ -246,7 +245,6 @@ button.social,
 }
 .section-head p,
 .detail-block p,
-.timeline-row p,
 .featured-trophy p {
   font-size: 16px;
   line-height: 1.6;
@@ -463,25 +461,6 @@ button.social,
 }
 .skill-detail {
   padding: 30px;
-}
-.timeline-row {
-  position: relative;
-  padding: 30px 0 30px 34px;
-  border-left: 1px solid var(--border-strong);
-}
-.timeline-row:before {
-  content: "";
-  background: var(--accent);
-  border: 5px solid var(--tint);
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  position: absolute;
-  left: -11px;
-  top: 30px;
-}
-.timeline-row h3 {
-  font-size: 32px;
 }
 .filters,
 .archive-info,
@@ -966,10 +945,6 @@ select {
   .mini-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .timeline-row {
-    grid-template-columns: 125px 1fr 1.3fr;
-    gap: 15px;
-  }
   .activity {
     grid-template-columns: 1fr 1fr;
   }
@@ -1075,10 +1050,6 @@ select {
   }
   #skillDetail {
     display: none;
-  }
-  .timeline-row {
-    grid-template-columns: 1fr;
-    gap: 10px;
   }
   .skill span {
     white-space: normal;

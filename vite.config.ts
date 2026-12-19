@@ -34,14 +34,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           "vendor-react": ["react", "react-dom", "wouter"],
-          "vendor-motion": ["motion"],
-          "vendor-gsap": ["gsap"],
-          "vendor-scroll": ["lenis", "locomotive-scroll"],
-          "vendor-radix": [
-            "@radix-ui/react-dialog",
-            "@radix-ui/react-tooltip",
-            "@radix-ui/react-toast",
-          ],
         },
       },
     },

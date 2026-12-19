@@ -1,8 +1,13 @@
 import { createRoot } from "react-dom/client";
-import App from "./App";
-import "lenis/dist/lenis.css";
-import "locomotive-scroll/dist/locomotive-scroll.css";
-import "./fonts.css";
-import "./index.css";
+import { flushSync } from "react-dom";
+import { Portfolio } from "./paper/Portfolio";
 
-createRoot(document.getElementById("root")!).render(<App />);
+const root = createRoot(document.getElementById("root")!);
+if (location.pathname === "/") {
+  flushSync(() => root.render(<Portfolio />));
+  void import("./paper/interactions");
+} else {
+  void Promise.all([import("./pages/not-found"), import("./index.css")]).then(
+    ([{ default: NotFound }]) => root.render(<NotFound />),
+  );
+}

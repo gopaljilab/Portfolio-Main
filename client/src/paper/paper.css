@@ -896,21 +896,6 @@ section {
   color: var(--muted);
   font-size: 13px;
 }
-.quote {
-  margin: 25px auto 0;
-  text-align: center;
-  max-width: 750px;
-}
-.quote .sanskrit {
-  font-size: 20px;
-  line-height: 1.8;
-  word-break: normal;
-  color: var(--accent);
-}
-.quote p {
-  font: italic 24px/1.4 Editorial;
-  color: var(--muted);
-}
 .footer-bottom {
   display: flex;
   justify-content: space-between;
@@ -1119,9 +1104,6 @@ dialog img {
   }
   .skill span {
     font-size: 10px;
-  }
-  .quote .sanskrit {
-    font-size: 17px;
   }
   .proof span {
     display: block;

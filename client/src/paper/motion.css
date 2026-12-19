@@ -686,25 +686,6 @@ select {
     opacity: 0;
   }
 }
-.quote {
-  max-width: 940px;
-  padding-top: 30px;
-}
-.sanskrit {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.5fr;
-  padding: 28px;
-  background: var(--tint);
-  border-radius: 60px 12px;
-}
-.sanskrit button {
-  font: 400 clamp(18px, 2vw, 28px) Eczar;
-  padding: 14px 0;
-  border-radius: 12px;
-}
-.sanskrit button[aria-pressed="true"] {
-  background: var(--panel);
-}
 .footer-bottom {
   font-size: 13px;
 }
@@ -1098,19 +1079,9 @@ select {
     font-size: 10px;
     letter-spacing: 0.08em;
   }
-  .sanskrit {
-    grid-template-columns: 1fr 1fr;
-    padding: 15px;
-  }
-  .sanskrit button:nth-child(3n) {
-    grid-column: 1/-1;
-  }
   .footer-bottom {
     flex-wrap: wrap;
     gap: 12px;
-  }
-  .quote p {
-    min-height: 65px;
   }
   .skill img {
     aspect-ratio: 1;
@@ -1160,9 +1131,6 @@ select {
   }
   .section {
     padding: 56px 0;
-  }
-  .sanskrit button {
-    font-size: 17px;
   }
   .footer .wrap {
     width: 92%;

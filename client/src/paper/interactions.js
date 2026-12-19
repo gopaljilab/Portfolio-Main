@@ -624,38 +624,6 @@ $("#copy").onclick = async (e) => {
     $("#dialogBody input").select();
   }
 };
-let verse = [
-    "काकचेष्टा",
-    "बको ध्यानं",
-    "श्वाननिद्रा तथैव च ।",
-    "अल्पहारी",
-    "गृहत्यागी",
-    "विद्यार्थी पञ्च लक्षणम् ॥",
-  ],
-  mean = [
-    "Keep trying like a crow.",
-    "Focus like a heron.",
-    "Sleep lightly like a dog.",
-    "Eat in moderation.",
-    "Step away from distractions.",
-    "These are the five qualities of a student.",
-  ];
-$(".sanskrit").innerHTML = verse
-  .map((v) => "<button>" + v + "</button>")
-  .join("");
-all(".sanskrit button").forEach((b, i) => {
-  b.onclick =
-    b.onmouseenter =
-    b.onfocus =
-      () => {
-        $("#meaning").textContent = mean[i];
-        all(".sanskrit button").forEach((el) =>
-          el.setAttribute("aria-pressed", el === b),
-        );
-        enter($("#meaning"));
-      };
-});
-$(".sanskrit button").click();
 const io = new IntersectionObserver(
   (entries) =>
     entries.forEach((e) => {
@@ -679,7 +647,7 @@ const io = new IntersectionObserver(
   { rootMargin: "0px 0px -5% 0px" },
 );
 all(
-  ".section-head,.rewind-grid>.card,.explorer,.activity,.skill,.archive,.room,.trophy-layout,.quote",
+  ".section-head,.rewind-grid>.card,.explorer,.activity,.skill,.archive,.room,.trophy-layout",
 ).forEach((el) => {
   el.classList.add("reveal");
   io.observe(el);

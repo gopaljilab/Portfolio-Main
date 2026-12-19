@@ -342,3 +342,36 @@ test("Career Tickets follows scrolling and supports direct selection", async ({ 
   await page.keyboard.press("ArrowRight");
   await expect(card).toContainText("SQL Intern");
 });
+
+for (const width of [390, 1280]) {
+  test(`footer notebook opens, reads and rewinds at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 820 });
+    await page.goto("/#contact");
+    const area = page.locator(".last-page");
+    const move = (fraction: number) => area.evaluate((el, t) => {
+      const panel = el.firstElementChild as HTMLElement;
+      window.scrollTo({
+        top: scrollY + el.getBoundingClientRect().top - 80 + (el.offsetHeight - panel.offsetHeight) * t,
+        behavior: "instant",
+      });
+    }, fraction);
+    await expect(area).toBeAttached();
+    await move(0);
+    await expect(area.getByRole("button", { name: "Open notebook" })).toBeInViewport();
+    await move(.18);
+    await expect(area).toContainText("Keep scrolling");
+    await move(.36);
+    await expect(area.getByRole("button", { name: "Next phrase" })).toBeEnabled();
+    await area.getByRole("button", { name: "बको ध्यानं" }).click();
+    await expect(area).toContainText("Focus like a heron.");
+    await move(1);
+    await expect(area).toContainText("These are the five qualities of a student.");
+    await move(0);
+    await expect(area).toContainText("Scroll to open");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(area.locator(".book-cover")).toBeHidden();
+    await area.getByRole("button", { name: "Next phrase" }).click();
+    await expect(area).toContainText("Focus like a heron.");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  });
+}

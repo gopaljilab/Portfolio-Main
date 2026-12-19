@@ -1,3 +1,4 @@
+import { LastPage } from "./LastPage";
 import { CareerTickets } from "./CareerTickets";
 import { ContributionExplorer } from "./ContributionExplorer";
 import { Skills } from "./Skills";
@@ -435,11 +436,7 @@ export function Portfolio() {
               </p>
             </div>
           </div>
-          <div className="quote">
-            <p>Shared with me by my father</p>
-            <div className="sanskrit" lang="sa"></div>
-            <p id="meaning" aria-live="polite"></p>
-          </div>
+          <LastPage />
           <div className="footer-bottom">
             <span>© 2026 Gopal Gupta</span>
             <a href="#home">Back to top</a>

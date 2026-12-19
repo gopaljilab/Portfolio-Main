@@ -1,16 +1,11 @@
+import { motion as reduce, onScrollFrame } from "./motion";
+import { addStrip, enableZoom } from "./browsing";
+import { PROJECTS } from "../data/projects";
 import calendar from "../data/githubActivity.json";
-import {
-  badges,
-  docs,
-  urls,
-  projectData,
-  rooms,
-  trophies,
-} from "./data";
+import { badges, docs, urls, projectData, rooms, trophies } from "./data";
 const $ = (s) => document.querySelector(s),
   all = (s) => Array.from(document.querySelectorAll(s)),
   root = document.documentElement,
-  reduce = matchMedia("(prefers-reduced-motion: reduce)"),
   touch = matchMedia("(pointer:coarse)"),
   narrow = matchMedia("(max-width:820px)"),
   clamp = (n) => Math.max(0, Math.min(1, n));
@@ -30,10 +25,12 @@ const intro = $("#overture"),
   theme = $("#theme"),
   modal = $("#dialog");
 
-function show(title, html) {
+function show(title, html, browse) {
   $("#dialogTitle").textContent = title;
   $("#dialogBody").innerHTML = html;
-  modal.showModal();
+  enableZoom(modal, browse);
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
 }
 modal.onclick = (e) => {
   if (
@@ -125,6 +122,43 @@ theme.onclick = () => {
     )
     .catch(() => {});
 };
+const more = $("#more");
+const minimal = $("#motion");
+function motionLabel() {
+  minimal.setAttribute("aria-pressed", reduce.matches);
+  minimal.disabled = reduce.system.matches;
+  minimal.textContent = reduce.system.matches
+    ? "Reduced motion (system)"
+    : "Minimal motion · " + (reduce.matches ? "On" : "Off");
+}
+minimal.onclick = () => {
+  const anchor = [...all("main>section,.last-page")]
+    .reverse()
+    .find((el) => el.getBoundingClientRect().top <= 100);
+  const offset = anchor?.getBoundingClientRect().top;
+  reduce.toggle();
+  if (anchor)
+    requestAnimationFrame(() => {
+      const top = anchor.getBoundingClientRect().top + scrollY;
+      window.scrollTo({
+        top:
+          top -
+          Math.max(offset, Math.min(80, innerHeight - anchor.offsetHeight)),
+        behavior: "instant",
+      });
+    });
+};
+reduce.addEventListener("change", motionLabel);
+motionLabel();
+more.onclick = () =>
+  more.setAttribute(
+    "aria-expanded",
+    more.getAttribute("aria-expanded") !== "true",
+  );
+nav.addEventListener("focusout", (e) => {
+  if (e.relatedTarget && !nav.contains(e.relatedTarget))
+    more.setAttribute("aria-expanded", "false");
+});
 function navigation(open) {
   nav.classList.toggle("open", open);
   menu.setAttribute("aria-expanded", open);
@@ -133,9 +167,15 @@ function navigation(open) {
 }
 menu.onclick = () => navigation(!nav.classList.contains("open"));
 document.addEventListener("click", (e) => {
-  if (!menu.contains(e.target)) navigation(false);
+  if (!more.contains(e.target) && e.target !== minimal)
+    more.setAttribute("aria-expanded", "false");
+  if (!menu.contains(e.target) && e.target !== minimal) navigation(false);
 });
 document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && more.getAttribute("aria-expanded") === "true") {
+    more.setAttribute("aria-expanded", "false");
+    more.focus();
+  }
   if (e.key === "Escape" && nav.classList.contains("open")) {
     navigation(false);
     menu.focus();
@@ -162,7 +202,7 @@ function begin() {
   leaving = false;
   root.classList.remove("arrive");
   intro.showModal();
-  timer = setTimeout(finish, reduce.matches ? 1700 : 2350);
+  timer = setTimeout(finish, reduce.matches ? 0 : 1500);
 }
 function finish() {
   if (leaving) return;
@@ -174,7 +214,7 @@ function finish() {
     return;
   }
   const grid = document.createElement("canvas");
-  const step = Math.max(14, Math.round(innerWidth / 85));
+  const step = Math.max(narrow.matches ? 28 : 14, Math.round(innerWidth / 85));
   grid.width = innerWidth;
   grid.height = innerHeight;
   grid.style =
@@ -196,7 +236,7 @@ function finish() {
       ]);
   const start = performance.now();
   function paint(now) {
-    let t = (now - start) / 780;
+    let t = (now - start) / (narrow.matches ? 360 : 580);
     ctx.clearRect(0, 0, grid.width, grid.height);
     for (const [x, y, delay, c] of cells) {
       const size = clamp((t - delay) * 4);
@@ -278,23 +318,94 @@ $("#projectDeck").innerHTML = projectData
         .map((t) => "<span>" + t + "</span>")
         .join(
           "",
-        )}</div><div class="links-out"><a class="btn" href="${urls[i]}">${i < 4 ? "View codebase" : i === 6 ? "Open prototype" : "Visit website"}</a><button class="social" data-zoom="${i}">View preview</button></div></div><button class="visual" data-zoom="${i}" aria-label="Enlarge ${title}"><img loading="lazy" src="${image}" alt="${title} preview"></button></div></div></article>`,
+        )}</div><div class="links-out"><a class="btn" href="${urls[i]}">${i < 4 ? "View codebase" : i === 6 ? "Open prototype" : "Visit website"}</a><button class="social" data-study="${i}">Case study</button><button class="social" data-zoom="${i}">View preview</button></div></div><button class="visual" data-zoom="${i}" aria-label="Enlarge ${title}"><img loading="lazy" src="${image}" srcset="${image.replace(".webp", "-small.webp")} 540w, ${image} 1040w" sizes="(max-width:820px) 82vw, 48vw" alt="${title} preview"></button></div></div></article>`,
   )
   .join("");
 const folders = all(".folder");
-folders.forEach((el, i) => {
-  el.id = "project-" + i;
-  el.querySelector(".tab").onclick = (e) => {
-    e.preventDefault();
-    let top = $("#projectDeck").getBoundingClientRect().top + scrollY + 55;
+const picker = addStrip(
+  $("#projectDeck"),
+  "project",
+  narrow,
+  (i) => ($("#currentProject").textContent = String(i + 1).padStart(2, "0")),
+  (i) => {
+    const folder = folders[i];
+    let top =
+      $("#projectDeck").getBoundingClientRect().top +
+      scrollY +
+      parseFloat(getComputedStyle($("#projectDeck")).paddingTop);
     for (let j = 0; j < i; j++)
       top +=
         folders[j].offsetHeight +
         parseFloat(getComputedStyle(folders[j]).marginBottom);
     window.scrollTo({
-      top: top - (parseFloat(getComputedStyle(el).top) || 90),
+      top: top - (parseFloat(getComputedStyle(folder).top) || 180),
       behavior: reduce.matches ? "instant" : "smooth",
     });
+  },
+);
+folders.forEach((el, i) => {
+  el.id = "project-" + i;
+  el.querySelector(".tab").onclick = (e) => {
+    e.preventDefault();
+    picker.choose(i);
+  };
+});
+const studies = [
+  [
+    "A quote needs to be reproducible when a buyer checks the price later.",
+    "I separated deterministic pricing from the approval step. A SHA-256 seal records the approved quote so a later change can be detected.",
+    "A React and TypeScript interface connects to Java 21 and Spring Boot, with PostgreSQL for procurement records.",
+  ],
+  [
+    "A risk score alone does little to explain a prediction.",
+    "I built a research prototype with separate clinician and patient views. SHAP explanations show which inputs influence the model’s output.",
+    "The Python model sits alongside an Express API, PostgreSQL and React. This is a research prototype, not a diagnostic tool.",
+  ],
+  [
+    "A monitoring team needs a way to review network detections without reading raw traffic records.",
+    "I connected an XGBoost classifier to a dashboard so analysts can inspect classified activity.",
+    "FastAPI serves the Python model. A React and TypeScript dashboard displays the detections.",
+  ],
+  [
+    "Shared kitchens need to anticipate attendance and find a use for surplus meals.",
+    "I built meal confirmations, demand forecasting and donation tracking for partner NGOs.",
+    "React handles meal selection. Express and PostgreSQL support confirmations and donation records.",
+  ],
+  [
+    "Staff need to follow orders across multiple tables while keeping track of stock.",
+    "I brought table orders, inventory, shifts and sales reporting into one operations dashboard.",
+    "The React dashboard uses Spring Boot REST endpoints backed by MySQL.",
+  ],
+  [
+    "People looking for government loan schemes may need application instructions in different languages.",
+    "I built a scheme directory, an EMI calculator and application guidance in English, Hindi and Kannada.",
+    "The React interface uses localized content and Tailwind CSS.",
+  ],
+  [
+    "A certificate recipient needs a simple way to share a credential for verification.",
+    "I prototyped a QR-based verification flow with wallet signing and decentralized storage.",
+    "The prototype combines React, MetaMask, IPFS and Ethereum Sepolia.",
+  ],
+];
+all("[data-study]").forEach((button, i) => {
+  button.onclick = () => {
+    const links = PROJECTS[i].secondaryLinks
+      .map(
+        ({ url, label }) =>
+          `<a class="social" href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`,
+      )
+      .join("");
+    show(
+      projectData[i][0],
+      '<div class="study">' +
+        studies[i]
+          .map(
+            (text, n) =>
+              `<h4>${["Challenge", "My contribution", "Architecture"][n]}</h4><p>${text}</p>`,
+          )
+          .join("") +
+        `<div class="actions">${links}</div></div>`,
+    );
   };
 });
 all("[data-zoom]").forEach(
@@ -378,7 +489,7 @@ filterDay(-1);
 $("#badgeRow").innerHTML = badges
   .map(
     (b) =>
-      `<button aria-label="${b.name}"><img loading="lazy" src="/assets/github-achievements/${b.id}.png" alt=""></button>`,
+      `<button aria-label="${b.name}"><img loading="lazy" src="/assets/github-achievements/${b.id}.webp" alt=""></button>`,
   )
   .join("");
 all("#badgeRow button").forEach((b, i) => {
@@ -417,7 +528,7 @@ const fan = $("#fan");
 function flip(delta) {
   let len = subset.length;
   index = (len + index + delta) % len;
-  let [src, title, issuer, year, group] = subset[index];
+  const [, title, issuer, year, , , credentialId] = subset[index];
   $("#position").textContent =
     "Certificate archive · " + (index + 1) + " / " + len;
   $("#credential").innerHTML =
@@ -427,7 +538,8 @@ function flip(delta) {
     year +
     "</div><h3>" +
     title +
-    "</h3>";
+    "</h3>" +
+    (credentialId ? "<small>Credential ID · " + credentialId + "</small>" : "");
   enter($("#credential"));
   all("#fan button").forEach((el, i) => {
     let off = i - index;
@@ -446,7 +558,16 @@ function flip(delta) {
 }
 function inspect() {
   let [src, title] = subset[index];
-  show(title, '<img src="' + src + '" alt="' + title + '">');
+  show(
+    title,
+    '<img src="' + src + '" alt="' + title + '">',
+    subset.length > 1
+      ? (delta) => {
+          flip(delta);
+          inspect();
+        }
+      : undefined,
+  );
 }
 $("#inspectCert").onclick = inspect;
 $("#prev").onclick = () => flip(-1);
@@ -481,7 +602,7 @@ filters(
       .map(
         (d) =>
           '<button><img loading="lazy" draggable="false" src="' +
-          d[0] +
+          d[5] +
           '" alt=""></button>',
       )
       .join("");
@@ -496,6 +617,7 @@ filters(
   },
 );
 let high = 1;
+const resets = [];
 $("#roomCards").innerHTML = rooms
   .map(
     ([image, caption, where], i) =>
@@ -509,8 +631,13 @@ all(".room").forEach((b, i) => {
     y = 0,
     drag = false,
     moved = false;
+  resets.push(() => {
+    moved = drag = false;
+    x = y = 0;
+    b.style.translate = b.style.zIndex = "";
+  });
   b.onpointerdown = (e) => {
-    if (e.button !== 0) return;
+    if (narrow.matches || e.button !== 0) return;
     ox = e.clientX - x;
     oy = e.clientY - y;
     drag = true;
@@ -529,20 +656,35 @@ all(".room").forEach((b, i) => {
   };
   b.onpointercancel = b.onpointerup = () => (drag = false);
   b.onclick = (e) => {
-    if (!moved || !e.detail)
-      show(
-        rooms[i][1],
-        '<img src="' +
-          rooms[i][0] +
-          '" alt="' +
-          rooms[i][1] +
-          '"><p>' +
-          rooms[i][2] +
-          "</p>",
-      );
+    if (!moved || !e.detail) viewPhoto(i);
+    moved = false;
   };
 });
+function viewPhoto(i) {
+  const [src, caption, where] = rooms[i];
+  show(
+    caption,
+    '<img src="' + src + '" alt="' + caption + '"><p>' + where + "</p>",
+    (delta) => viewPhoto((i + delta + rooms.length) % rooms.length),
+  );
+}
+addStrip($("#roomCards"), "photo", narrow);
+$("#resetWall").onclick = () => resets.forEach((reset) => reset());
+narrow.addEventListener("change", () => resets.forEach((reset) => reset()));
 const year = $("#year");
+function medal(kind) {
+  const icons = {
+    "Open Source": "M-6 -5V5Q-6 8 0 5T6 -5M-9 -5h6m6 0h6",
+    Recognition: "M0 -9L3 -3L9 -2L5 2L6 8L0 5L-6 8L-5 2L-9 -2L-3 -3Z",
+    Hackathons:
+      "M-6 -7H6V-2Q6 5 0 5T-6 -2ZM0 5V9M-5 9H5M-6 -5H-10Q-10 1 -5 1M6 -5H10Q10 1 5 1",
+    "Coding milestones": "M-4 -5L-9 0L-4 5M4 -5L9 0L4 5M2 -8L-2 8",
+  };
+  return `<svg class="award" viewBox="-24 -24 48 56" aria-hidden="true">
+    <path d="M-13 12L-17 30L-8 26L-3 31L0 15L4 31L9 26L17 30L13 12" fill="var(--accent)"/>
+    <circle r="19" fill="currentColor"/><circle r="16" stroke="var(--paper)" fill="none"/>
+    <path d="${icons[kind]}" stroke="#38281d" stroke-width="2" fill="none"/></svg>`;
+}
 function cabinet(kind) {
   let data = trophies.filter(
     (t) =>
@@ -553,7 +695,10 @@ function cabinet(kind) {
   );
   const list = $("#trophyList"),
     detail = $("#trophyDetail");
+  const controls = $("#awardControls");
+  controls.hidden = data.length < 2;
   if (!data.length) {
+    detail.ontouchend = null;
     list.innerHTML = "<button>Clear filters</button>";
     list.firstChild.onclick = () => {
       year.value = "";
@@ -575,9 +720,16 @@ function cabinet(kind) {
   all("#trophyList button").forEach(
     (b, i) =>
       (b.onclick = () => {
+        selected = i;
+        controls.querySelector("span").textContent =
+          i + 1 + " / " + data.length;
+        if (narrow.matches)
+          list.scrollTo({ left: b.offsetLeft - list.firstChild.offsetLeft });
+        detail.dataset.kind = data[i][1].split(" · ")[0];
         let t = data[i],
           which = [-1, 0, 5, -1, 4, 2, 1][trophies.indexOf(t)];
         detail.innerHTML =
+          medal(t[1].split(" · ")[0]) +
           '<div class="eyebrow">' +
           t[1] +
           "</div><h3>" +
@@ -600,6 +752,27 @@ function cabinet(kind) {
         enter(detail);
       }),
   );
+  let selected = 0;
+  function selectTrophy(i) {
+    selected = (i + data.length) % data.length;
+    list.children[selected].click();
+  }
+  controls.firstElementChild.onclick = () => selectTrophy(selected - 1);
+  controls.lastElementChild.onclick = () => selectTrophy(selected + 1);
+  let start;
+  detail.ontouchstart = (e) => {
+    start = e.touches[0];
+  };
+  detail.ontouchend = (e) => {
+    if (!start) return;
+    const delta = start.clientX - e.changedTouches[0].clientX;
+    if (
+      Math.abs(delta) <= Math.abs(start.clientY - e.changedTouches[0].clientY)
+    )
+      return;
+    if (Math.abs(delta) > 50 && data.length > 1)
+      selectTrophy(delta > 0 ? selected + 1 : selected - 1);
+  };
   list.firstChild.click();
 }
 filters(
@@ -611,10 +784,10 @@ filters(
   },
 );
 $("#copy").onclick = async (e) => {
-  let b = e.target;
+  let b = e.currentTarget;
   try {
     await navigator.clipboard.writeText("gopaljilab@gmail.com");
-    b.textContent = "Copied";
+    b.textContent = "✓ Email copied";
     setTimeout(() => (b.textContent = "Copy email"), 1800);
   } catch {
     show(
@@ -659,7 +832,12 @@ all(".rewind-grid strong,.rewind-grid .number").forEach((el) => {
     io.observe(el);
   }
 });
-const anchors = all("#nav a"),
+const anchors = all("#nav a").sort((a, b) =>
+    $(a.hash).compareDocumentPosition($(b.hash)) &
+    Node.DOCUMENT_POSITION_FOLLOWING
+      ? -1
+      : 1,
+  ),
   sections = anchors.map((a) => $(a.hash)),
   photo = $(".portrait"),
   work = $("#projects"),
@@ -683,6 +861,7 @@ function scrollScene() {
         ? a.setAttribute("aria-current", "location")
         : a.removeAttribute("aria-current"),
     );
+    more.classList.toggle("selected", Boolean(anchors[at]?.closest("#extras")));
     active = at;
   }
   line.style.transform =
@@ -695,7 +874,7 @@ function scrollScene() {
       f.querySelector(".spread").inert = false;
       f.style.removeProperty("--cover");
     });
-  if (box.bottom > 0 && box.top < h) {
+  if (!narrow.matches && box.bottom > 0 && box.top < h) {
     let tops = folders.map((el) => el.getBoundingClientRect().top),
       cur = 0;
     tops.forEach((t, i) => {
@@ -709,7 +888,7 @@ function scrollScene() {
         files[i].querySelector(".spread").inert = progress > 0.9;
       }
     });
-    $("#currentProject").textContent = "0" + (cur + 1);
+    picker.mark(cur);
   }
   if (reduce.matches) {
     photo.style.removeProperty("--dy");
@@ -731,7 +910,7 @@ function queue() {
   }
 }
 reduce.addEventListener("change", queue);
-addEventListener("scroll", queue, { passive: true });
+onScrollFrame(scrollScene);
 addEventListener("resize", () => {
   files.forEach((file) => (file.querySelector(".spread").inert = false));
   queue();

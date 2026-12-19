@@ -1,3 +1,14 @@
+import { HeroPortrait } from "./HeroPortrait";
+import {
+  SiLeetcode,
+  SiCodechef,
+  SiHackerrank,
+  SiGeeksforgeeks,
+  SiCodeforces,
+  SiGithub,
+} from "react-icons/si";
+import { FiGithub, FiLinkedin } from "react-icons/fi";
+import { ActivityMap } from "./ActivityMap";
 import { LastPage } from "./LastPage";
 import { CareerTickets } from "./CareerTickets";
 import { ContributionExplorer } from "./ContributionExplorer";
@@ -6,6 +17,8 @@ import { Hands } from "./Hands";
 import "./paper.css";
 import "./motion.css";
 import { AcademicAscent } from "./AcademicAscent";
+
+import "./refinements.css";
 
 export function Portfolio() {
   return (
@@ -24,6 +37,9 @@ export function Portfolio() {
           Skip intro
         </button>
       </dialog>
+      <a href="#main" className="skip-main">
+        Skip to main content
+      </a>
       <header className="top">
         <div className="wrap nav">
           <a className="brand" href="#home">
@@ -33,12 +49,21 @@ export function Portfolio() {
             <a href="#home">Home</a>
             <a href="#projects">Work</a>
             <a href="#open-source">Open Source</a>
-            <a href="#skills">Skills</a>
             <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
             <a href="#education">Education</a>
-            <a href="#achievements">Credentials</a>
-            <a href="#out-in-the-world">Rooms</a>
-            <a href="#trophy-cabinet">Trophies</a>
+            <button id="more" aria-expanded="false" aria-controls="extras">
+              More ⌄
+            </button>
+            <div id="extras">
+              <a href="#rewind">Coding activity</a>
+              <a href="#achievements">Credentials</a>
+              <a href="#trophy-cabinet">Trophies</a>
+              <a href="#out-in-the-world">Gallery</a>
+              <button id="motion" aria-pressed="false">
+                Minimal motion
+              </button>
+            </div>
           </nav>
           <div className="nav-actions">
             <button
@@ -63,7 +88,7 @@ export function Portfolio() {
         </div>
         <div id="line"></div>
       </header>
-      <main>
+      <main id="main" tabIndex={-1}>
         <section className="hero" id="home">
           <div className="wrap hero-grid">
             <div>
@@ -98,13 +123,15 @@ export function Portfolio() {
                   Download CV
                 </a>
                 <a className="social" href="https://github.com/gopaljilab">
-                  GitHub
+                  <FiGithub aria-hidden="true" />
+                  <span>GitHub</span>
                 </a>
                 <a
                   className="social"
                   href="https://www.linkedin.com/in/guptagopal001/"
                 >
-                  LinkedIn
+                  <FiLinkedin aria-hidden="true" />
+                  <span>LinkedIn</span>
                 </a>
               </div>
               <div className="proof">
@@ -123,16 +150,7 @@ export function Portfolio() {
               </div>
             </div>
             <figure className="portrait hero-portrait-frame">
-              <img
-                className="light-photo"
-                src="/hero-light.jpg"
-                alt="Gopal Gupta, light theme"
-              />
-              <img
-                className="dark-photo"
-                src="/hero-dark.jpg"
-                alt="Gopal Gupta, dark theme"
-              />
+              <HeroPortrait />
               <figcaption>
                 <span>Gopal Gupta</span>
                 <i></i>
@@ -155,6 +173,80 @@ export function Portfolio() {
             <b>✦</b>
           </div>
         </div>
+        <section className="section tinted" id="projects">
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <div className="eyebrow">Selected work · 2024–2026</div>
+                <h2 className="heading">
+                  Stuff I couldn’t stop <em>building.</em>
+                </h2>
+              </div>
+              <p>
+                <span id="currentProject">01</span> / 07
+              </p>
+            </div>
+            <div id="projectPicker" aria-label="Choose project" role="group" />
+            <div className="deck" id="projectDeck"></div>
+          </div>
+        </section>
+        <section className="section sage" id="open-source">
+          <div className="wrap">
+            <ContributionExplorer />
+            <div className="card activity">
+              <div className="badges">
+                <a href="https://github.com/gopaljilab">
+                  <strong>@gopaljilab</strong>
+                </a>
+                <p>
+                  1,671 contributions across 316 active days from August 2023 to
+                  24 November 2026.
+                </p>
+                <div id="badgeRow"></div>
+                <div id="badgeText"></div>
+              </div>
+              <div className="wheel">
+                <svg
+                  id="wheel"
+                  viewBox="-160 -160 320 320"
+                  role="img"
+                  aria-label="GitHub activity by month across four years"
+                ></svg>
+                <div id="dayTotal"></div>
+                <p className="ring-key">
+                  Inner to outer · 2023–26
+                  <br />
+                  Blue to orange · fewer to more contributions
+                </p>
+              </div>
+              <div>
+                <div className="mini">Active days by weekday</div>
+                <div id="week"></div>
+                <button className="social" id="resetDays">
+                  Show all days
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <CareerTickets />
+        <section className="section" id="skills">
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <div className="eyebrow">The tech arcana</div>
+                <h2 className="heading">
+                  The tools behind what I <em>build.</em>
+                </h2>
+              </div>
+              <p>
+                Choose a technology card to explore where I learned it and how I
+                apply it.
+              </p>
+            </div>
+            <Skills />
+          </div>
+        </section>
         <section className="section" id="rewind">
           <div className="wrap">
             <div className="section-head">
@@ -165,10 +257,11 @@ export function Portfolio() {
                 </h2>
               </div>
               <p>
-                My longest streak in 2026 lasted 48 days. Wednesdays were my
-                busiest days.
+                Codolio’s 2026 snapshot covers my coding platforms. The calendar
+                below shows GitHub only.
               </p>
             </div>
+            <ActivityMap />
             <div className="rewind-grid">
               <div className="card score">
                 <div>
@@ -181,6 +274,18 @@ export function Portfolio() {
                   <br />
                   Practitioner · Builder
                 </p>
+                <div
+                  className="platforms"
+                  role="img"
+                  aria-label="Including LeetCode, CodeChef, HackerRank, GeeksforGeeks, Codeforces and GitHub"
+                >
+                  <SiLeetcode />
+                  <SiCodechef />
+                  <SiHackerrank />
+                  <SiGeeksforgeeks />
+                  <SiCodeforces />
+                  <SiGithub />
+                </div>
               </div>
               <div className="card wide">
                 <div className="metric-columns">
@@ -189,7 +294,7 @@ export function Portfolio() {
                     <small>Active days</small>
                   </div>
                   <div>
-                    <strong>48</strong>
+                    <strong className="streak">48</strong>
                     <small>Day streak</small>
                   </div>
                   <div>
@@ -216,84 +321,24 @@ export function Portfolio() {
                 <div className="mini">Peak day</div>
                 <div className="number">Apr 6</div>
                 <h3>43 submissions</h3>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className="section tinted" id="projects">
-          <div className="wrap">
-            <div className="section-head">
-              <div>
-                <div className="eyebrow">Selected work · 2024–2026</div>
-                <h2 className="heading">
-                  Stuff I couldn’t stop <em>building.</em>
-                </h2>
-              </div>
-              <p>
-                <span id="currentProject">01</span> / 07
-              </p>
-            </div>
-            <div className="deck" id="projectDeck"></div>
-          </div>
-        </section>
-        <section className="section sage" id="open-source">
-          <div className="wrap">
-            <ContributionExplorer />
-            <div className="card activity">
-              <div className="badges">
-                <a href="https://github.com/gopaljilab">
-                  <strong>@gopaljilab</strong>
+                <a
+                  href="/codolio-rewind-2026.png"
+                  className="social"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View 2026 report ↗
                 </a>
-                <p>
-                  1,671 contributions across 316 active days from August 2023 to
-                  November 2026.
-                </p>
-                <div id="badgeRow"></div>
-                <div id="badgeText"></div>
-              </div>
-              <div className="wheel">
-                <svg
-                  id="wheel"
-                  viewBox="-160 -160 320 320"
-                  role="img"
-                  aria-label="GitHub activity by month across four years"
-                ></svg>
-                <div id="dayTotal"></div>
-              </div>
-              <div>
-                <div className="mini">Active days by weekday</div>
-                <div id="week"></div>
-                <button className="social" id="resetDays">
-                  Show all days
-                </button>
               </div>
             </div>
           </div>
         </section>
-        <section className="section" id="skills">
-          <div className="wrap">
-            <div className="section-head">
-              <div>
-                <div className="eyebrow">The tech arcana</div>
-                <h2 className="heading">
-                  The tools behind what I <em>build.</em>
-                </h2>
-              </div>
-              <p>
-                Choose a technology card to explore where I learned it and how I
-                apply it.
-              </p>
-            </div>
-            <Skills />
-          </div>
-        </section>
-        <CareerTickets />
         <AcademicAscent />
         <section className="section tinted" id="achievements">
           <div className="wrap">
             <div className="section-head">
               <div>
-                <div className="eyebrow">Accreditations</div>
+                <div className="eyebrow">Certificate library</div>
                 <h2 className="heading">Credentials.</h2>
               </div>
               <p>Proof of learning, building and continuous growth.</p>
@@ -327,23 +372,6 @@ export function Portfolio() {
             </div>
           </div>
         </section>
-        <section className="section" id="out-in-the-world">
-          <div className="wrap">
-            <div className="section-head">
-              <div>
-                <div className="eyebrow">Out in the world</div>
-                <h2 className="heading">
-                  Rooms I <em>sneaked into.</em>
-                </h2>
-              </div>
-              <p>
-                Drag a photo to rearrange the wall, or open it for a closer
-                look.
-              </p>
-            </div>
-            <div className="rooms" id="roomCards"></div>
-          </div>
-        </section>
         <section className="section tinted" id="trophy-cabinet">
           <div className="wrap">
             <div className="section-head">
@@ -368,8 +396,33 @@ export function Portfolio() {
                 id="trophyDetail"
                 aria-live="polite"
               ></article>
+              <div id="awardControls">
+                <button aria-label="Previous trophy">←</button>
+                <span aria-live="polite"></span>
+                <button aria-label="Next trophy">→</button>
+              </div>
               <div id="trophyList" className="trophy-list"></div>
             </div>
+          </div>
+        </section>
+        <section className="section" id="out-in-the-world">
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <div className="eyebrow">Out in the world</div>
+                <h2 className="heading">
+                  Beyond <em>the screen.</em>
+                </h2>
+              </div>
+              <p>
+                Drag a photo to rearrange the wall, or open it for a closer
+                look.
+              </p>
+            </div>
+            <button className="social" id="resetWall">
+              Reset photos ↺
+            </button>
+            <div className="rooms" id="roomCards"></div>
           </div>
         </section>
         <section className="contact" id="contact">
@@ -378,7 +431,7 @@ export function Portfolio() {
           </div>
           <div className="wrap">
             <div className="status">
-              <span className="dot"></span> Open to new work · Bengaluru or
+              <span className="dot"></span> Open to internships · Bengaluru or
               remote
             </div>
             <h2 className="heading">
@@ -390,7 +443,7 @@ export function Portfolio() {
               <a className="btn primary" href="mailto:gopaljilab@gmail.com">
                 gopaljilab@gmail.com
               </a>
-              <button className="btn outline" id="copy">
+              <button className="btn outline" id="copy" aria-live="polite">
                 Copy email
               </button>
               <a className="btn outline" href="https://github.com/gopaljilab">

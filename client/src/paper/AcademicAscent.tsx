@@ -1,5 +1,7 @@
+import { onScrollFrame } from "./motion";
 import { useEffect, useRef, useState } from "react";
 import landscape from "./ascent.svg";
+import hills from "./hills.svg";
 import "./ascent.css";
 
 const stops = [
@@ -62,11 +64,11 @@ export function AcademicAscent() {
     const observer = new ResizeObserver(schedule);
     observer.observe(section.current!);
     observer.observe(panel.current!);
-    window.addEventListener("scroll", schedule);
+    const unsubscribe = onScrollFrame(update, section.current!);
     update();
     return () => {
       observer.disconnect();
-      window.removeEventListener("scroll", schedule);
+      unsubscribe();
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -84,12 +86,15 @@ export function AcademicAscent() {
     <section ref={section} id="education" className="ascent" aria-labelledby="ascent-title">
       <div ref={panel} className="ascent-panel" style={{ "--stop": active / last } as React.CSSProperties}>
         <div className="eyebrow">Academic background</div>
+        <a className="jump" href="#achievements">Skip education ↓</a>
         <div className="ascent-row">
           <h2 id="ascent-title">Education &amp; <em>foundations.</em></h2>
           <small>Academic ascent / {number(active)} — {number(last)}</small>
         </div>
         <svg className="ascent-scene" viewBox="0 0 1200 450" preserveAspectRatio="none" aria-hidden="true">
+          <rect className="sunset" width="1200" height="450" />
           <circle cx="850" cy="233" r="104" />
+          <image className="hills" href={hills} x="-60" width="1320" height="450" preserveAspectRatio="none" />
           <image href={landscape} width="1200" height="450" preserveAspectRatio="none" />
           <path d="M0 150L1200 30" stroke="#162f29" strokeWidth="4" />
           <g className="ascent-car" fill="#18352f">

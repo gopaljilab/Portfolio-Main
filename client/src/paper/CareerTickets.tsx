@@ -1,3 +1,4 @@
+import { motion, onScrollFrame } from "./motion";
 import { useEffect, useRef, useState } from "react";
 import "./tickets.css";
 
@@ -7,7 +8,7 @@ const roles = [
     title: "Project Admin & Contributor",
     org: "GirlScript Summer of Code",
     detail: "Managed repository roadmaps, triaged issues, mentored contributors and reviewed pull requests for full-stack modules.",
-    mark: "M-50 0H50M0 -50V50M-35 -35L35 35M-35 35L35 -35",
+    mark: "M-23 -27a11 11 0 1 1 0 -22a11 11 0 1 1 0 22V26a11 11 0 1 1 0 22a11 11 0 1 1 0 -22M-23 -12Q28 -12 28 22a11 11 0 1 1 0 22a11 11 0 1 1 0 -22",
     color: "#ffdbab",
     kind: "Mentorship",
   },
@@ -105,7 +106,7 @@ export function CareerTickets() {
     function schedule() {
       if (!frame) frame = requestAnimationFrame(draw);
     }
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const reduced = motion;
     function measure() {
       outer.classList.toggle("compact", reduced.matches || inner.offsetHeight > window.innerHeight - 79);
       schedule();
@@ -116,12 +117,12 @@ export function CareerTickets() {
     observer.observe(outer);
     observer.observe(inner);
     window.addEventListener("resize", measure);
-    window.addEventListener("scroll", schedule);
+    const unsubscribe = onScrollFrame(draw, outer);
     draw();
     return () => {
       observer.disconnect();
       reduced.removeEventListener("change", measure);
-      window.removeEventListener("scroll", schedule);
+      unsubscribe();
       window.removeEventListener("resize", measure);
       cancelAnimationFrame(frame);
     };
@@ -143,6 +144,7 @@ export function CareerTickets() {
         }
       }}>
       <div className="career-panel" ref={panel} style={{ "--step": active / last } as React.CSSProperties}>
+        <a className="jump" href="#skills">Skip experience ↓</a>
         <div className="eyebrow">Career tickets &nbsp; / &nbsp; 2023–2026</div>
         <h2 className="heading" id="career-title">Experience &amp; <em>open source.</em></h2>
         <div className="career-layout">
@@ -174,6 +176,7 @@ export function CareerTickets() {
           </div>
           <div className="ticket-controls">
             <div className="eyebrow">Ticket index <span>{number(last)} roles</span></div>
+            <div className="ticket-current">{roles[active].org}</div>
             <div className="ticket-index" role="group" aria-label="Select experience">
               {roles.map(({org, date}, i) => (
                 <button key={org} aria-label={org} aria-current={i === active ? "step" : undefined}

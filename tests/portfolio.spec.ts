@@ -380,3 +380,60 @@ for (const width of [390, 1280]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
 }
+
+test("More menu and minimal motion persist without changing the color theme", async ({ page }) => {
+  await page.setViewportSize({width: 1280, height: 800});
+  await page.goto("/#home");
+  await page.locator("#more").click();
+  await expect(page.locator("#extras")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#more")).toBeFocused();
+  await page.locator("#more").click();
+  await page.locator("#motion").click();
+  await expect(page.locator(".last-page")).toHaveClass(/unfolded/);
+  await page.reload();
+  await expect(page.locator("#motion")).toHaveAttribute("aria-pressed","true");
+  await expect(page.locator("#experience")).toHaveClass(/compact/);
+  await expect(page.locator("#hero-photo")).toHaveAttribute("srcset",/hero-light-640.webp/);
+  await page.locator(".translation").click();
+  await expect(page.locator(".meaning-page p")).toHaveAttribute("lang","hi");
+  await page.locator(".translation").click();
+  await expect(page.locator(".meaning-page p")).toHaveAttribute("lang","en");
+});
+
+for (const width of [320,390,768]) {
+  test(`mobile browsing and zoom at ${width}px`, async ({page}) => {
+    await page.setViewportSize({width,height:844});
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await page.goto("/#projects");
+    await page.getByLabel("Next project").click();
+    await expect(page.locator("#currentProject")).toHaveText("02");
+    await page.locator('#project-1 [data-study]').click();
+    await expect(page.locator("#dialog")).toContainText("SHAP");
+    await page.keyboard.press("Escape");
+    await page.getByLabel("Next trophy").click();
+    await expect(page.locator("#awardControls span")).toContainText("2 /");
+    await page.getByLabel("Show photo 6").click();
+    await expect(page.getByLabel("Show photo 6")).toHaveAttribute("aria-current", "step");
+    await page.locator(".room").last().click();
+    await page.getByText("Zoom in +",{exact:true}).click();
+    await expect(page.locator(".zoom-frame")).toHaveClass(/zoomed/);
+    await page.getByText("Zoom out −",{exact:true}).click();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator("#dialog img")).toHaveAttribute("src","/gallery/aws-builder-meetup.jpg");
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#dialog")).not.toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+  });
+}
+
+test("activity calendar and credential viewer support keyboard navigation",async ({page})=>{
+  await page.goto("/#rewind");
+  const slider = page.getByRole("slider",{name:/GitHub activity/});
+  await slider.press("ArrowLeft");
+  await expect(page.locator(".year-map output")).toContainText("2026-11-23");
+  await expect(page.locator("#fan img").first()).toHaveAttribute("src",/previews\/.+webp/);
+  await page.locator("#inspectCert").click();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#position")).toContainText("2 / 10");
+});

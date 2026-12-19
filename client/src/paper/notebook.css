@@ -3,7 +3,7 @@
   src: url("/fonts/tirodevanagarihindi-normal-devanagari.woff2") format("woff2");
   font-display: swap;
 }
-.last-page { min-height: 440svh; }
+.last-page { min-height: 270svh; }
 .notebook-panel {
   position: sticky;
   top: 80px;
@@ -87,6 +87,7 @@
   border-left: 1px solid var(--line);
 }
 .meaning-page::before {
+  pointer-events: none;
   content: "";
   position: absolute;
   inset: 0;
@@ -127,7 +128,8 @@
   border-radius: 5px 12px 12px 5px;
   gap: 2svh;
   color: #ffdda0;
-  background: linear-gradient(90deg, #492216, #a4593b 2%, #71311d 4%, transparent 7%),
+  background: repeating-linear-gradient(37deg, #ffead009 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #492216, #a4593b 2%, #71311d 4%, transparent 7%),
     radial-gradient(ellipse at 60% 25%, #a65031, #6b2d1b);
   box-shadow: inset 0 0 0 2px #51221288, inset 1px 1px 5px #fbc19476, 0 5px 15px #321a1233;
 }

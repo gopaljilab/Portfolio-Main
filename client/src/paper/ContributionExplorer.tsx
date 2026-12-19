@@ -101,6 +101,7 @@ export function ContributionExplorer() {
       </div>
       <div className="ex-panel">
         <div className="ex-menu">
+          <span className="browse-hint">Swipe to browse all {repos.length} repositories →</span>
           <div className="ex-label">
             Repositories <span>PRs</span>
           </div>

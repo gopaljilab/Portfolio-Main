@@ -45,6 +45,8 @@ export const docs = [
       "Microsoft",
       "2026",
       "Cloud & Data",
+      "/paper/previews/fabric.webp",
+      "E6C1726D5130FD51",
     ],
     [
       winterOfCode,
@@ -52,6 +54,7 @@ export const docs = [
       "Code Social",
       "2025",
       "Hackathons & Programs",
+      "/paper/previews/winterOfCode.webp",
     ],
     [
       postman,
@@ -59,6 +62,7 @@ export const docs = [
       "Postman",
       "2025",
       "APIs & Tools",
+      "/paper/previews/postman.webp",
     ],
     [
       nativeSoftTech,
@@ -66,6 +70,7 @@ export const docs = [
       "NativeSoftTech",
       "2025",
       "Backend & Java",
+      "/paper/previews/nativeSoftTech.webp",
     ],
     [
       eliteCoders,
@@ -73,6 +78,7 @@ export const docs = [
       "Elite Coders",
       "2025",
       "Hackathons & Programs",
+      "/paper/previews/eliteCoders.webp",
     ],
     [
       smartIndia,
@@ -80,6 +86,7 @@ export const docs = [
       "Ministry of Education & AICTE",
       "2025",
       "Hackathons & Programs",
+      "/paper/previews/smartIndia.webp",
     ],
     [
       scaler,
@@ -87,6 +94,7 @@ export const docs = [
       "Scaler Topics",
       "2025",
       "Backend & Java",
+      "/paper/previews/scaler.webp",
     ],
     [
       coreJava,
@@ -94,6 +102,7 @@ export const docs = [
       "Ensino Research & Development",
       "2024",
       "Backend & Java",
+      "/paper/previews/coreJava.webp",
     ],
     [
       mecatredz,
@@ -101,6 +110,7 @@ export const docs = [
       "Mecatredz Technology",
       "2023",
       "APIs & Tools",
+      "/paper/previews/mecatredz.webp",
     ],
     [
       trivedi,
@@ -108,6 +118,7 @@ export const docs = [
       "Trivedi College of IT & Management",
       "2019",
       "APIs & Tools",
+      "/paper/previews/trivedi.webp",
     ],
   ],
   urls = [

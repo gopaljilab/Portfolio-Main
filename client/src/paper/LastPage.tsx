@@ -1,3 +1,4 @@
+import { motion, onScrollFrame } from "./motion";
 import { useEffect, useRef, useState } from "react";
 import "./notebook.css";
 
@@ -8,6 +9,11 @@ const passages = [
   ["अल्पहारी", "Eat in moderation."],
   ["गृहत्यागी", "Step away from distractions."],
   ["विद्यार्थी पञ्च लक्षणम् ॥", "These are the five qualities of a student."],
+];
+const hindi = [
+  "कौए की तरह निरंतर प्रयास करो।", "बगुले की तरह एकाग्र रहो।",
+  "कुत्ते की तरह सतर्क होकर सोओ।", "संयम से भोजन करो।",
+  "ध्यान भटकाने वाली चीज़ों से दूर रहो।", "ये विद्यार्थी के पाँच गुण हैं।",
 ];
 const last = passages.length - 1;
 const opening = 0.36;
@@ -30,7 +36,27 @@ function Mandala() {
   );
 }
 
+function ReadPassage({ text }: { text: string }) {
+  const [voice, setVoice] = useState<SpeechSynthesisVoice>();
+  useEffect(() => {
+    const synth = window.speechSynthesis;
+    if (!synth) return;
+    const findVoice = () => setVoice(synth.getVoices().find(v => v.localService && /^sa(-|$)/i.test(v.lang)));
+    findVoice();
+    synth.addEventListener("voiceschanged", findVoice);
+    return () => synth.removeEventListener("voiceschanged", findVoice);
+  }, []);
+  if (!voice) return null;
+  return <button className="translation" onClick={() => {
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = voice.lang;
+    speech.voice = voice;
+    window.speechSynthesis.speak(speech);
+  }}>Listen</button>;
+}
+
 export function LastPage() {
+  const [translated, translate] = useState(false);
   const area = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -49,7 +75,7 @@ export function LastPage() {
   useEffect(() => {
     const outer = area.current!;
     const inner = panel.current!;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const reduced = motion;
     let frame = 0;
     let previous = -1;
     function update() {
@@ -84,13 +110,13 @@ export function LastPage() {
     observer.observe(outer);
     reduced.addEventListener("change", measure);
     window.addEventListener("resize", measure);
-    window.addEventListener("scroll", schedule);
+    const unsubscribe = onScrollFrame(update, outer);
     measure();
     return () => {
       observer.disconnect();
       reduced.removeEventListener("change", measure);
       window.removeEventListener("resize", measure);
-      window.removeEventListener("scroll", schedule);
+      unsubscribe();
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -128,7 +154,11 @@ export function LastPage() {
           </div>
           <div className="meaning-page" aria-hidden={!readable}>
             <Mandala />
-            <p aria-live="polite">{passages[active][1]}</p>
+            <p lang={translated ? "hi" : "en"} aria-live="polite">{translated ? hindi[active] : passages[active][1]}</p>
+            <button className="translation" disabled={!readable} onClick={() => translate(!translated)}>
+              {translated ? "English" : "हिन्दी"}
+            </button>
+            {readable && <ReadPassage text={passages[active][0]} />}
             <small>Passage {count}</small>
           </div>
           <button className="book-cover" aria-label="Open notebook" disabled={readable}
@@ -139,6 +169,7 @@ export function LastPage() {
             <small>✦ &nbsp; The last page &nbsp; ✦</small>
           </button>
         </div>
+        <a className="jump" href="#home">Back to top ↑</a>
         <div className="book-controls">
           <button aria-label={active ? "Previous phrase" : "Close notebook"}
             disabled={phase === "closed" || (phase === "static" && !active)}

@@ -229,8 +229,6 @@ test("activity filters, credentials, photo viewer and trophy filters", async ({
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#open-source");
-  await page.locator("#routes button").nth(1).click();
-  await expect(page.locator("#pulls h3")).toHaveText("EcoPlay");
   await page.locator("#week button").first().click();
   await expect(page.locator("#dayTotal")).toContainText("Monday");
   await page.locator("#resetDays").click();
@@ -241,8 +239,78 @@ test("activity filters, credentials, photo viewer and trophy filters", async ({
   await expect(page.locator("#dialog img")).toBeVisible();
   await page.keyboard.press("Escape");
   await page.locator(".room").first().click();
-  await expect(page.locator("#dialog img")).toHaveAttribute("src", "/gallery/aws-builder-meetup.jpg");
+  await expect(page.locator("#dialog img")).toHaveAttribute(
+    "src",
+    "/gallery/aws-builder-meetup.jpg",
+  );
   await page.keyboard.press("Escape");
   await page.locator("#year").selectOption("2025");
   await expect(page.locator("#trophyList time").first()).toContainText("2025");
+});
+
+for (const width of [320, 390, 768, 1024, 1440]) {
+  test(`contribution explorer at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/#open-source");
+    const explorer = page.locator(".explorer");
+    const buttons = explorer
+      .getByRole("group", { name: "Repositories" })
+      .getByRole("button");
+    await expect(buttons).toHaveCount(7);
+    await expect(explorer.locator("h3")).toHaveText("EcoPlay");
+    await explorer.getByRole("button", { name: "Previous repository" }).click();
+    await expect(explorer.locator("h3")).toHaveText("PRism");
+    await buttons.first().press("ArrowLeft");
+    await expect(buttons.last()).toBeFocused();
+    await explorer.getByRole("button", { name: "Next repository" }).click();
+    await expect(buttons.first()).toHaveAttribute("aria-pressed", "true");
+    const urls = new Set<string>();
+    for (let i = 0; i < 7; i++) {
+      await buttons.nth(i).click();
+      await expect(buttons.nth(i)).toHaveAttribute("aria-pressed", "true");
+      const repo = await explorer.locator("h3 a").getAttribute("href");
+      const links = explorer.locator(".ex-pr");
+      await expect(links).toHaveCount([2, 3, 2, 2, 1, 1, 1][i]);
+      for (const link of await links.all()) {
+        const href = await link.getAttribute("href");
+        expect(href).toBe(
+          repo + "/pull/" + (await link.locator("span").innerText()).slice(1),
+        );
+        urls.add(href!);
+      }
+      expect(
+        await explorer.evaluate(
+          (el) =>
+            document.documentElement.scrollWidth === innerWidth &&
+            [...el.querySelectorAll("article, .ex-pr, .ex-scene")].every(
+              (n) => n.scrollWidth <= n.clientWidth + 1,
+            ),
+        ),
+      ).toBeTruthy();
+    }
+    expect(urls.size).toBe(12);
+  });
+}
+
+test("Academic Ascent follows page scroll and year shortcuts", async ({ page }) => {
+  await page.goto("/#education");
+  const panel = page.locator(".ascent-panel");
+  const title = panel.locator("h3");
+  await expect(panel).toBeInViewport();
+  await expect(title).toContainText("Advance Diploma");
+  await page.evaluate(() => {
+    const section = document.getElementById("education")!;
+    const inner = section.firstElementChild as HTMLElement;
+    scrollTo({top: scrollY + section.getBoundingClientRect().top - 80 +
+      (section.offsetHeight - inner.offsetHeight) / 3, behavior: "instant"});
+  });
+  await expect(title).toContainText("Class 10");
+  await panel.getByRole("button", {name: /B.E. in/}).click();
+  await expect(title).toContainText("B.E. in");
+  await page.emulateMedia({reducedMotion: "reduce"});
+  await page.setViewportSize({width: 390, height: 844});
+  await panel.getByRole("button", {name: /Class 10/}).click();
+  await expect(panel).toContainText("J A S Inter College, Khurja");
+  await expect(panel).toContainText("UP Board");
 });

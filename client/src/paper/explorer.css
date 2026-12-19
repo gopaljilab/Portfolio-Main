@@ -1,0 +1,345 @@
+@font-face {
+  font-family: ExplorerMono;
+  src: url("/fonts/jetbrainsmono-normal-latin.woff2") format("woff2");
+  font-display: swap;
+}
+.explorer {
+  --ex-ink: #142d26;
+  --ex-text: #142d26;
+  --ex-label: #486258;
+  --ex-paper: #fcfdf7;
+  --ex-sidebar: #f4f7ed;
+  --ex-hover: #e1ebdf;
+  --ex-rule: #cdd9cd;
+  --ex-mint: #278159;
+  --ex-mono: ExplorerMono, monospace;
+  color: var(--ex-text);
+  container-type: inline-size;
+  margin-bottom: 36px;
+  line-height: 1.3;
+}
+[data-theme="dark"] .explorer {
+  --ex-text: #ecf5e7;
+  --ex-label: #b4cbbe;
+  --ex-paper: #1b2b25;
+  --ex-sidebar: #20352d;
+  --ex-hover: #334d40;
+  --ex-rule: #405849;
+  --ex-mint: #a4e7b7;
+}
+.explorer button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.ex-title,
+.ex-title a,
+.ex-list button,
+.ex-label,
+.ex-label div,
+.ex-pr,
+.ex-pr span,
+.ex-scene span {
+  display: flex;
+  align-items: center;
+}
+.ex-title,
+.ex-label {
+  justify-content: space-between;
+}
+.ex-title {
+  gap: 14px;
+  margin-bottom: 29px;
+}
+.ex-title h2 {
+  margin: 0;
+  font:
+    700 clamp(32px, 4.25cqw, 54px)/1.08 DM,
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+.ex-title h2 span {
+  color: var(--ex-mint);
+}
+.ex-title p {
+  margin: 10px 0 0;
+  color: var(--ex-label);
+  font-size: clamp(16px, 1.7cqw, 20px);
+}
+.ex-title a {
+  gap: 9px;
+  border: 1.5px solid;
+  border-radius: 30px;
+  padding: 11px 18px;
+  background: var(--ex-paper);
+  font: 17px var(--ex-mono);
+}
+.ex-panel {
+  display: grid;
+  grid-template-columns: max(315px, 34%) minmax(0, 1fr);
+  border: 2px solid var(--ex-ink);
+  border-radius: 24px;
+  box-shadow: 0 6px var(--ex-ink);
+  overflow: hidden;
+  background: var(--ex-paper);
+}
+[data-theme="dark"] .ex-panel {
+  border-color: #506e60;
+  box-shadow: 0 6px #101e18;
+}
+.ex-menu {
+  background: var(--ex-sidebar);
+  border-right: 2px solid var(--ex-ink);
+  padding: 26px 16px 18px;
+  min-width: 0;
+}
+.ex-label {
+  color: var(--ex-label);
+  font: 700 14px var(--ex-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.ex-menu .ex-label {
+  margin: 0 14px 17px;
+}
+.ex-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ex-list button {
+  gap: clamp(8px, 1.2cqw, 14px);
+  text-align: left;
+  font-weight: 700;
+  font-size: clamp(17px, 1.77cqw, 21px);
+  letter-spacing: -0.025em;
+  border: 1.5px solid transparent;
+  border-radius: 13px;
+  padding: 11px clamp(6px, 1cqw, 13px);
+  transition: background 0.15s;
+}
+.ex-list button span,
+.ex-label button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1.5px solid var(--ex-ink);
+  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  fill: var(--ex-ink);
+}
+.ex-list button b {
+  margin-left: auto;
+  font: 17px var(--ex-mono);
+}
+.ex-list button:hover,
+.ex-pr:hover {
+  background: var(--ex-hover);
+}
+.ex-list button[aria-pressed="true"],
+.ex-title a:hover,
+.ex-label button:hover {
+  background: #c5f890;
+  color: var(--ex-ink);
+  border-color: var(--ex-ink);
+}
+.ex-list button[aria-pressed="true"] {
+  box-shadow: 0 2px var(--ex-ink);
+}
+.ex-scene {
+  background: #a2dfef url("./valley.svg") center/100% 100% no-repeat;
+  border-bottom: 2px solid var(--ex-ink);
+  padding: 32px 4%;
+  min-height: clamp(197px, 17.5cqw, 230px);
+  color: var(--ex-ink);
+  font: 16px var(--ex-mono);
+}
+.ex-scene h3 {
+  margin: 4px 0 10px;
+  font:
+    700 clamp(42px, 4.8cqw, 56px)/1.18 DM,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+.ex-scene h3.ex-long {
+  font-size: clamp(28px, 3cqw, 35px);
+}
+.ex-scene h3 svg {
+  vertical-align: top;
+  margin-top: 0.15em;
+  width: 0.65em;
+  height: 0.65em;
+}
+.ex-scene h3 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.ex-scene span {
+  width: fit-content;
+  gap: 6px;
+  font-size: 14px;
+  color: #f4ffed;
+  background: #154737;
+  padding: 6px 11px;
+  border-radius: 7px;
+}
+.ex-body {
+  padding: 20px 4%;
+}
+.ex-body p {
+  color: var(--ex-label);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.ex-body .ex-label {
+  margin-bottom: 10px;
+}
+.ex-label div {
+  gap: 8px;
+}
+.ex-label button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border-color: currentColor;
+  color: var(--ex-text);
+}
+.ex-label button svg {
+  width: 20px;
+}
+.ex-pr {
+  gap: 14px;
+  padding: 17px 0;
+  min-height: 74px;
+  border-top: 1px solid var(--ex-rule);
+  font-size: clamp(16px, 1.65cqw, 20px);
+  font-weight: bold;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.ex-pr > svg {
+  flex: none;
+  margin-left: auto;
+}
+.ex-pr span {
+  flex: none;
+  gap: 5px;
+  border-radius: 7px;
+  padding: 6px 9px;
+  font: 15px var(--ex-mono);
+  color: #673b9a;
+  background: #efe6fb;
+  min-width: 85px;
+  white-space: nowrap;
+}
+.ex-scene:has(.ex-long) {
+  background-image:
+    linear-gradient(90deg, #c9f2f7 0%, #c9f2f7dd 45%, transparent 80%),
+    url("./valley.svg");
+}
+@container (max-width:850px) {
+  .ex-panel {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 18px;
+  }
+  .ex-menu {
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid var(--ex-ink);
+  }
+  .ex-menu .ex-label {
+    display: none;
+  }
+  .ex-list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 13px;
+    gap: 7px;
+    scrollbar-width: thin;
+  }
+  .ex-list button {
+    flex: none;
+    padding: 7px 10px;
+    white-space: nowrap;
+    font-size: 15px;
+  }
+  .ex-list button span {
+    width: 29px;
+    height: 29px;
+    border-radius: 7px;
+  }
+  .ex-list button span svg {
+    width: 22px;
+  }
+  .ex-list button b {
+    font-size: 14px;
+  }
+  .ex-label button {
+    width: 44px;
+    height: 44px;
+  }
+  .ex-body {
+    min-height: 315px;
+  }
+}
+@container (max-width:610px) {
+  .ex-title {
+    align-items: start;
+    flex-direction: column-reverse;
+    margin-bottom: 20px;
+  }
+  .ex-title a {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+  .ex-title h2 {
+    font-size: 8cqw;
+  }
+  .ex-title p {
+    font-size: clamp(13px, 4cqw, 17px);
+  }
+  .ex-scene {
+    padding: 20px 5%;
+    min-height: 158px;
+    font-size: 13px;
+    background-image:
+      linear-gradient(90deg, #c9f2f7 0%, #c9f2f7aa 45%, transparent 87%),
+      url("./valley.svg");
+  }
+  .ex-scene h3.ex-long {
+    font-size: clamp(23px, 6cqw, 30px);
+    max-width: 78%;
+  }
+  .ex-label {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  .ex-pr {
+    font-size: 16px;
+    gap: 8px;
+  }
+  .ex-pr span {
+    min-width: 0;
+    font-size: 13px;
+    padding: 5px;
+  }
+  .ex-pr > svg {
+    width: 16px;
+  }
+  .ex-body {
+    padding: 13px 4%;
+  }
+}
+@container (max-width:335px) {
+  .ex-pr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .ex-pr span {
+    grid-column: 1/-1;
+    width: fit-content;
+  }
+}

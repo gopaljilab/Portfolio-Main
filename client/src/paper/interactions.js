@@ -1,4 +1,3 @@
-import { OPEN_SOURCE_REPOS as repos } from "../data/openSourceContributions";
 import calendar from "../data/githubActivity.json";
 import {
   badges,
@@ -6,7 +5,6 @@ import {
   urls,
   projectData,
   timeline,
-  edu,
   rooms,
   trophies,
 } from "./data";
@@ -14,12 +12,6 @@ document.getElementById("timeline").innerHTML = timeline
   .map(
     (t) =>
       `<div class="timeline-row"><div class="date">${t[0]}</div><div><h3>${t[1]}</h3><div class="org">${t[2]}</div></div><p>${t[3]}</p></div>`,
-  )
-  .join("");
-document.getElementById("educationCards").innerHTML = edu
-  .map(
-    (e) =>
-      `<article class="card edu"><h3>${e[0]}</h3><div class="school">${e[1]}</div><p>${e[2]}</p><div class="year">${e[3]}</div></article>`,
   )
   .join("");
 const $ = (s) => document.querySelector(s),
@@ -98,7 +90,12 @@ theme.onclick = () => {
       localStorage.setItem("theme", root.dataset.theme);
     } catch {}
   };
-  if (!document.startViewTransition || reduce.matches || changingTheme || performance.now()-resizedAt < 500) {
+  if (
+    !document.startViewTransition ||
+    reduce.matches ||
+    changingTheme ||
+    performance.now() - resizedAt < 500
+  ) {
     stopTransition();
     return toggle();
   }
@@ -311,70 +308,9 @@ all("[data-zoom]").forEach(
   (b) =>
     (b.onclick = () => {
       let p = projectData[b.dataset.zoom];
-      show(
-        p[0],
-        '<img src="' +
-          p[4] +
-          '" alt="' +
-          p[0] +
-          ' project">',
-      );
+      show(p[0], '<img src="' + p[4] + '" alt="' + p[0] + ' project">');
     }),
 );
-const plot = $("#map svg");
-function route(i) {
-  let r = repos[i];
-  all("[data-route]").forEach((b) =>
-    b.setAttribute("aria-pressed", +b.dataset.route === i),
-  );
-  $("#map").classList.add("chosen");
-  $("#pulls").innerHTML =
-    `<div><span class="mini">${r.category}</span><h3>${r.name}</h3></div><div>${r.prs.map((p) => `<a href="${p.prUrl}"><b>#${p.prNumber}</b> ${p.title.replace(/^PR #\d+: /, "")}</a>`).join("")}</div>`;
-  enter($("#pulls"));
-}
-repos.forEach((r, i) => {
-  const y = i * 56 + 28,
-    x = 22 + i * 76,
-    end = x + 384 - y;
-  const path =
-    "M " +
-    x +
-    " 384 L " +
-    (end - 6) +
-    " " +
-    (y + 6) +
-    " Q " +
-    end +
-    " " +
-    y +
-    " " +
-    (end + 10) +
-    " " +
-    y +
-    " H 680";
-  plot.insertAdjacentHTML(
-    "beforeend",
-    `<g data-route="${i}" stroke="${colors[i]}" fill="var(--panel)"><path class="rail" d="${path}" pathLength="1" fill="none" stroke-width="8"/><path d="${path}" stroke="transparent" stroke-width="32" fill="none"/>${r.prs.map((p, j) => `<circle cx="${630 - j * 58}" cy="${y}" r="7" stroke-width="4"/>`).join("")}<circle cx="680" cy="${y}" r="12" stroke-width="6"/></g>`,
-  );
-  $("#routes").insertAdjacentHTML(
-    "beforeend",
-    `<button data-route="${i}" style="--tab:${colors[i]}">${r.name}<small>${r.prs.length} merged</small></button>`,
-  );
-});
-all("[data-route]").forEach((el) => {
-  let activate = () => {
-    if (el.getAttribute("aria-pressed") !== "true") route(+el.dataset.route);
-    else $("#map").classList.add("chosen");
-  };
-  el.onclick = activate;
-  el.onpointerenter = (e) => {
-    if (e.pointerType === "mouse") activate();
-  };
-  el.onfocus = activate;
-});
-route(0);
-$("#map").classList.remove("chosen");
-$("#map").onpointerleave = () => $("#map").classList.remove("chosen");
 const days = calendar.days.map(([stamp, count, level]) => {
   let d = new Date(stamp);
   return {
@@ -750,7 +686,7 @@ const io = new IntersectionObserver(
   { rootMargin: "0px 0px -5% 0px" },
 );
 all(
-  ".section-head,.rewind-grid>.card,.metro,.activity,.skill,.timeline-row,.edu,.archive,.room,.trophy-layout,.quote",
+  ".section-head,.rewind-grid>.card,.explorer,.activity,.skill,.timeline-row,.archive,.room,.trophy-layout,.quote",
 ).forEach((el) => {
   el.classList.add("reveal");
   io.observe(el);
@@ -849,16 +785,14 @@ const pointer = $("#cursor");
 document.addEventListener("pointermove", (e) => {
   if (e.pointerType !== "mouse" || reduce.matches || intro.open || modal.open)
     return;
-  let target = e.target.closest("button,a,[data-route]"),
+  let target = e.target.closest("button,a"),
     label = target?.closest(".room")
       ? "Drag"
       : target?.closest(".skill")
         ? "Explore"
-        : target?.closest("[data-route]")
-          ? "PRs"
-          : target?.closest(".visual")
-            ? "View"
-            : "";
+        : target?.closest(".visual")
+          ? "View"
+          : "";
   pointer.textContent = label;
   pointer.style.opacity = target && !label ? 0 : 1;
   pointer.style.transform =

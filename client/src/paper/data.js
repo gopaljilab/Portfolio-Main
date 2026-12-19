@@ -212,27 +212,6 @@ export const timeline = [
   ],
 ];
 
-export const edu = [
-  [
-    "B.E. in Computer Science & Engineering",
-    "Bangalore Technological Institute",
-    "Lateral entry · Focus on distributed systems, DBMS and advanced algorithms.",
-    "2025–2028 (Expected)",
-  ],
-  [
-    "Diploma in Computer Science & Engineering",
-    "Mahamaya Polytechnic of Information Technology",
-    "Foundation in data structures, object-oriented programming, SQL and web technologies.",
-    "2021–2024",
-  ],
-  [
-    "Advance Diploma in IT & System Management",
-    "Trivedi College of IT & Management",
-    "450-hour diploma in information systems, system architecture and IT management.",
-    "2018–2019",
-  ],
-];
-
 export const rooms = [
   ["/gallery/aws-builder-meetup.jpg", "AWS Builder Community Meetup", "Bengaluru · AWS Builder Center"],
   ["/gallery/uipath-community-meetup.jpg", "UiPath Community Meetup", "Bengaluru · AI & automation"],

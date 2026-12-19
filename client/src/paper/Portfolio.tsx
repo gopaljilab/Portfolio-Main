@@ -1,7 +1,9 @@
+import { ContributionExplorer } from "./ContributionExplorer";
 import { Skills } from "./Skills";
 import { Hands } from "./Hands";
 import "./paper.css";
 import "./motion.css";
+import { AcademicAscent } from "./AcademicAscent";
 
 export function Portfolio() {
   return (
@@ -234,28 +236,7 @@ export function Portfolio() {
         </section>
         <section className="section sage" id="open-source">
           <div className="wrap">
-            <div className="section-head">
-              <div>
-                <div className="eyebrow">Open source</div>
-                <h2 className="heading">
-                  Built <em>in the open.</em>
-                </h2>
-              </div>
-              <p>12 merged pull requests across seven upstream repositories.</p>
-            </div>
-            <div className="card metro">
-              <div className="mini">Contribution routes</div>
-              <p>Pick a line to explore the merged pull requests.</p>
-              <div id="map">
-                <svg
-                  viewBox="0 0 700 392"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                ></svg>
-                <div id="routes"></div>
-              </div>
-              <article id="pulls" aria-live="polite"></article>
-            </div>
+            <ContributionExplorer />
             <div className="card activity">
               <div className="badges">
                 <a href="https://github.com/gopaljilab">
@@ -321,20 +302,7 @@ export function Portfolio() {
             <div className="timeline" id="timeline"></div>
           </div>
         </section>
-        <section className="section" id="education">
-          <div className="wrap">
-            <div className="section-head">
-              <div>
-                <div className="eyebrow">Academic background</div>
-                <h2 className="heading">
-                  Education &amp; <em>foundations.</em>
-                </h2>
-              </div>
-              <p>Computer science, software engineering and IT management.</p>
-            </div>
-            <div className="education-grid" id="educationCards"></div>
-          </div>
-        </section>
+        <AcademicAscent />
         <section className="section tinted" id="achievements">
           <div className="wrap">
             <div className="section-head">
